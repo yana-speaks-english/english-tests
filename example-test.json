@@ -1,0 +1,741 @@
+{
+ "title": "English Tenses Test",
+ "description": "Present Simple, Present Continuous and Past Simple. 54 questions.",
+ "intro": "Three tenses, 18 questions each: 6 positive, 6 negative, 6 questions. When you finish, open Results to send your result.",
+ "cheer": "Well done, Yana!",
+ "sections": [
+  {
+   "name": "Present Simple",
+   "nameUk": "Present Simple (теперішній простий час)",
+   "use": "Habits, routines and facts. Signal words: every day, usually, often, on Mondays.",
+   "rule": [
+    {
+     "form": "pos",
+     "text": "I / you / we / they work. He / she / it works.",
+     "example": "She works in a bank."
+    },
+    {
+     "form": "neg",
+     "text": "don't + verb. He / she / it: doesn't + verb.",
+     "example": "She doesn't work on Sundays."
+    },
+    {
+     "form": "q",
+     "text": "Do / Does + subject + verb?",
+     "example": "Does she work here?"
+    }
+   ],
+   "questions": [
+    {
+     "type": "choice",
+     "form": "pos",
+     "text": "My sister ___ in a bank.",
+     "options": [
+      "work",
+      "works",
+      "working",
+      "is work"
+     ],
+     "answer": "works",
+     "explain": "He, she, it: add -s to the verb. My sister = she.",
+     "explainUk": "Для he, she, it до дієслова додаємо -s. My sister = she (вона)."
+    },
+    {
+     "type": "choice",
+     "form": "neg",
+     "text": "I ___ coffee in the evening.",
+     "options": [
+      "doesn't drink",
+      "don't drink",
+      "not drink",
+      "am not drink"
+     ],
+     "answer": "don't drink",
+     "explain": "I, you, we, they: don't + verb.",
+     "explainUk": "Для I, you, we, they: don't + дієслово."
+    },
+    {
+     "type": "choice",
+     "form": "q",
+     "text": "___ you speak German?",
+     "options": [
+      "Does",
+      "Are",
+      "Do",
+      "Is"
+     ],
+     "answer": "Do",
+     "explain": "I, you, we, they: Do + subject + verb?",
+     "explainUk": "Для I, you, we, they: Do + підмет + дієслово?"
+    },
+    {
+     "type": "gap",
+     "form": "pos",
+     "text": "He ___ (watch) TV every evening.",
+     "answers": [
+      "watches"
+     ],
+     "explain": "After -ch, -sh, -s, -x and -o add -es: watch → watches.",
+     "explainUk": "Після -ch, -sh, -s, -x та -o додаємо -es: watch → watches."
+    },
+    {
+     "type": "gap",
+     "form": "neg",
+     "text": "She ___ (not / eat) meat.",
+     "answers": [
+      "doesn't eat",
+      "does not eat"
+     ],
+     "explain": "He, she, it: doesn't + verb without -s.",
+     "explainUk": "Для he, she, it: doesn't + дієслово без -s."
+    },
+    {
+     "type": "build",
+     "form": "q",
+     "words": "she / work / here",
+     "answers": [
+      "Does she work here?"
+     ],
+     "explain": "She: Does + subject + verb without -s?",
+     "explainUk": "She (вона): Does + підмет + дієслово без -s?"
+    },
+    {
+     "type": "choice",
+     "form": "pos",
+     "text": "We usually ___ dinner at seven o'clock.",
+     "options": [
+      "has",
+      "having",
+      "have",
+      "are have"
+     ],
+     "answer": "have",
+     "explain": "We: the verb has no -s, so have stays have.",
+     "explainUk": "We (ми): дієслово без -s, тому have залишається have."
+    },
+    {
+     "type": "choice",
+     "form": "neg",
+     "text": "Tom ___ football on Sundays.",
+     "options": [
+      "don't play",
+      "doesn't plays",
+      "isn't play",
+      "doesn't play"
+     ],
+     "answer": "doesn't play",
+     "explain": "After doesn't the verb has no -s: doesn't play.",
+     "explainUk": "Після doesn't дієслово не має -s: doesn't play."
+    },
+    {
+     "type": "choice",
+     "form": "q",
+     "text": "Where ___ your brother live?",
+     "options": [
+      "do",
+      "does",
+      "is",
+      "are"
+     ],
+     "answer": "does",
+     "explain": "Your brother = he: question word + does + subject + verb.",
+     "explainUk": "Your brother = he (він): питальне слово + does + підмет + дієслово."
+    },
+    {
+     "type": "gap",
+     "form": "pos",
+     "text": "Anna ___ (study) English on Mondays.",
+     "answers": [
+      "studies"
+     ],
+     "explain": "Consonant + y changes to -ies: study → studies.",
+     "explainUk": "Приголосна + y змінюється на -ies: study → studies."
+    },
+    {
+     "type": "gap",
+     "form": "neg",
+     "text": "We ___ (not / work) on Saturdays.",
+     "answers": [
+      "don't work",
+      "do not work"
+     ],
+     "explain": "We: don't + verb.",
+     "explainUk": "We (ми): don't + дієслово."
+    },
+    {
+     "type": "build",
+     "form": "q",
+     "words": "you / like / pizza",
+     "answers": [
+      "Do you like pizza?"
+     ],
+     "explain": "You: Do + subject + verb?",
+     "explainUk": "You (ти / ви): Do + підмет + дієслово?"
+    },
+    {
+     "type": "choice",
+     "form": "pos",
+     "text": "The train ___ at 8:15 every morning.",
+     "options": [
+      "leave",
+      "is leave",
+      "leaving",
+      "leaves"
+     ],
+     "answer": "leaves",
+     "explain": "The train = it, so add -s: leaves.",
+     "explainUk": "The train = it, тому додаємо -s: leaves."
+    },
+    {
+     "type": "choice",
+     "form": "neg",
+     "text": "My cat ___ milk.",
+     "options": [
+      "doesn't like",
+      "don't like",
+      "doesn't likes",
+      "not likes"
+     ],
+     "answer": "doesn't like",
+     "explain": "My cat = it: doesn't + verb without -s.",
+     "explainUk": "My cat = it: doesn't + дієслово без -s."
+    },
+    {
+     "type": "choice",
+     "form": "q",
+     "text": "___ Maria play the piano?",
+     "options": [
+      "Do",
+      "Is",
+      "Are",
+      "Does"
+     ],
+     "answer": "Does",
+     "explain": "Maria = she: Does + subject + verb?",
+     "explainUk": "Maria = she (вона): Does + підмет + дієслово?"
+    },
+    {
+     "type": "gap",
+     "form": "pos",
+     "text": "My parents ___ (live) in a small town.",
+     "answers": [
+      "live"
+     ],
+     "explain": "My parents = they, so the verb has no -s.",
+     "explainUk": "My parents = they (вони), тому дієслово без -s."
+    },
+    {
+     "type": "gap",
+     "form": "neg",
+     "text": "He ___ (not / have) a car.",
+     "answers": [
+      "doesn't have",
+      "does not have"
+     ],
+     "explain": "After doesn't use have, not has.",
+     "explainUk": "Після doesn't вживаємо have, а не has."
+    },
+    {
+     "type": "build",
+     "form": "q",
+     "words": "what time / the film / start",
+     "answers": [
+      "What time does the film start?"
+     ],
+     "explain": "The film = it: question word + does + subject + verb.",
+     "explainUk": "The film = it: питальне слово + does + підмет + дієслово."
+    }
+   ]
+  },
+  {
+   "name": "Present Continuous",
+   "nameUk": "Present Continuous (теперішній тривалий час)",
+   "use": "Actions happening now or around now. Signal words: now, right now, at the moment, Look!",
+   "rule": [
+    {
+     "form": "pos",
+     "text": "am / is / are + verb-ing",
+     "example": "She is reading a book."
+    },
+    {
+     "form": "neg",
+     "text": "am not / isn't / aren't + verb-ing",
+     "example": "She isn't reading a book."
+    },
+    {
+     "form": "q",
+     "text": "Am / Is / Are + subject + verb-ing?",
+     "example": "Is she reading a book?"
+    }
+   ],
+   "questions": [
+    {
+     "type": "choice",
+     "form": "pos",
+     "text": "Look! It ___.",
+     "options": [
+      "rains",
+      "raining",
+      "is raining",
+      "are raining"
+     ],
+     "answer": "is raining",
+     "explain": "Look! shows the action is happening now: is + verb-ing.",
+     "explainUk": "Look! (Дивись!) показує, що дія відбувається зараз: is + дієслово з -ing."
+    },
+    {
+     "type": "choice",
+     "form": "neg",
+     "text": "He ___ today. He is at home.",
+     "options": [
+      "doesn't working",
+      "isn't working",
+      "not working",
+      "aren't working"
+     ],
+     "answer": "isn't working",
+     "explain": "He: isn't + verb-ing.",
+     "explainUk": "He (він): isn't + дієслово з -ing."
+    },
+    {
+     "type": "choice",
+     "form": "q",
+     "text": "___ you listening to me?",
+     "options": [
+      "Do",
+      "Are",
+      "Is",
+      "Does"
+     ],
+     "answer": "Are",
+     "explain": "You: Are + subject + verb-ing?",
+     "explainUk": "You (ти / ви): Are + підмет + дієслово з -ing?"
+    },
+    {
+     "type": "gap",
+     "form": "pos",
+     "text": "She ___ (read) a book right now.",
+     "answers": [
+      "is reading",
+      "'s reading"
+     ],
+     "explain": "She: is + verb-ing.",
+     "explainUk": "She (вона): is + дієслово з -ing."
+    },
+    {
+     "type": "gap",
+     "form": "neg",
+     "text": "I ___ (not / watch) TV now.",
+     "answers": [
+      "am not watching",
+      "'m not watching"
+     ],
+     "explain": "I: am not + verb-ing. There is no short form of am not.",
+     "explainUk": "I (я): am not + дієслово з -ing. Для am not немає скороченої форми."
+    },
+    {
+     "type": "build",
+     "form": "q",
+     "words": "what / you / do / now",
+     "answers": [
+      "What are you doing now?"
+     ],
+     "explain": "Question word + are + you + verb-ing.",
+     "explainUk": "Питальне слово + are + you + дієслово з -ing."
+    },
+    {
+     "type": "choice",
+     "form": "pos",
+     "text": "The children ___ in the garden at the moment.",
+     "options": [
+      "is playing",
+      "plays",
+      "playing",
+      "are playing"
+     ],
+     "answer": "are playing",
+     "explain": "The children = they: are + verb-ing.",
+     "explainUk": "The children = they (вони): are + дієслово з -ing."
+    },
+    {
+     "type": "choice",
+     "form": "neg",
+     "text": "They ___ to us right now.",
+     "options": [
+      "isn't listening",
+      "don't listening",
+      "aren't listening",
+      "not listen"
+     ],
+     "answer": "aren't listening",
+     "explain": "They: aren't + verb-ing.",
+     "explainUk": "They (вони): aren't + дієслово з -ing."
+    },
+    {
+     "type": "choice",
+     "form": "q",
+     "text": "What ___ she cooking?",
+     "options": [
+      "does",
+      "are",
+      "do",
+      "is"
+     ],
+     "answer": "is",
+     "explain": "She: question word + is + subject + verb-ing.",
+     "explainUk": "She (вона): питальне слово + is + підмет + дієслово з -ing."
+    },
+    {
+     "type": "gap",
+     "form": "pos",
+     "text": "I ___ (write) an email now.",
+     "answers": [
+      "am writing",
+      "'m writing"
+     ],
+     "explain": "I: am + verb-ing. Drop the final -e: write → writing.",
+     "explainUk": "I (я): am + дієслово з -ing. Кінцева -e зникає: write → writing."
+    },
+    {
+     "type": "gap",
+     "form": "neg",
+     "text": "She ___ (not / wear) a jacket today.",
+     "answers": [
+      "isn't wearing",
+      "is not wearing",
+      "'s not wearing"
+     ],
+     "explain": "She: isn't + verb-ing.",
+     "explainUk": "She (вона): isn't + дієслово з -ing."
+    },
+    {
+     "type": "build",
+     "form": "q",
+     "words": "he / sleep / now",
+     "answers": [
+      "Is he sleeping now?"
+     ],
+     "explain": "He: Is + subject + verb-ing?",
+     "explainUk": "He (він): Is + підмет + дієслово з -ing?"
+    },
+    {
+     "type": "choice",
+     "form": "pos",
+     "text": "Be quiet, please. The baby ___.",
+     "options": [
+      "is sleeping",
+      "sleeps",
+      "are sleeping",
+      "sleeping"
+     ],
+     "answer": "is sleeping",
+     "explain": "The action is happening now. The baby: is + verb-ing.",
+     "explainUk": "Дія відбувається зараз. The baby (немовля): is + дієслово з -ing."
+    },
+    {
+     "type": "choice",
+     "form": "neg",
+     "text": "We ___ dinner right now. We are still at work.",
+     "options": [
+      "isn't having",
+      "don't having",
+      "not have",
+      "aren't having"
+     ],
+     "answer": "aren't having",
+     "explain": "We: aren't + verb-ing.",
+     "explainUk": "We (ми): aren't + дієслово з -ing."
+    },
+    {
+     "type": "choice",
+     "form": "q",
+     "text": "Why ___ the children crying?",
+     "options": [
+      "are",
+      "is",
+      "do",
+      "does"
+     ],
+     "answer": "are",
+     "explain": "The children = they: question word + are + subject + verb-ing.",
+     "explainUk": "The children = they (вони): питальне слово + are + підмет + дієслово з -ing."
+    },
+    {
+     "type": "gap",
+     "form": "pos",
+     "text": "We ___ (sit) in a café at the moment.",
+     "answers": [
+      "are sitting",
+      "'re sitting"
+     ],
+     "explain": "We: are + verb-ing. Double the t: sit → sitting.",
+     "explainUk": "We (ми): are + дієслово з -ing. Літера t подвоюється: sit → sitting."
+    },
+    {
+     "type": "gap",
+     "form": "neg",
+     "text": "The dogs ___ (not / run) in the park now.",
+     "answers": [
+      "aren't running",
+      "are not running"
+     ],
+     "explain": "The dogs = they: aren't + verb-ing. Double the n: run → running.",
+     "explainUk": "The dogs = they (вони): aren't + дієслово з -ing. Літера n подвоюється: run → running."
+    },
+    {
+     "type": "build",
+     "form": "q",
+     "words": "where / they / go",
+     "answers": [
+      "Where are they going?"
+     ],
+     "explain": "Question word + are + they + verb-ing.",
+     "explainUk": "Питальне слово + are + they + дієслово з -ing."
+    }
+   ]
+  },
+  {
+   "name": "Past Simple",
+   "nameUk": "Past Simple (минулий простий час)",
+   "use": "Finished actions in the past. Signal words: yesterday, last week, two days ago, in 2020.",
+   "rule": [
+    {
+     "form": "pos",
+     "text": "verb + -ed, or an irregular form (go → went). Be: was / were.",
+     "example": "She visited us. They were at home."
+    },
+    {
+     "form": "neg",
+     "text": "didn't + base verb. Be: wasn't / weren't.",
+     "example": "She didn't visit us. They weren't at home."
+    },
+    {
+     "form": "q",
+     "text": "Did + subject + base verb? Be: Was / Were + subject?",
+     "example": "Did she visit you? Were they at home?"
+    }
+   ],
+   "questions": [
+    {
+     "type": "choice",
+     "form": "pos",
+     "text": "Yesterday we ___ to the cinema.",
+     "options": [
+      "go",
+      "goed",
+      "went",
+      "gone"
+     ],
+     "answer": "went",
+     "explain": "Go is irregular: go → went.",
+     "explainUk": "Go — неправильне дієслово: go → went."
+    },
+    {
+     "type": "choice",
+     "form": "neg",
+     "text": "I ___ breakfast this morning.",
+     "options": [
+      "didn't had",
+      "didn't have",
+      "don't had",
+      "wasn't have"
+     ],
+     "answer": "didn't have",
+     "explain": "didn't + base verb: didn't have, not didn't had.",
+     "explainUk": "didn't + початкова форма дієслова: didn't have, а не didn't had."
+    },
+    {
+     "type": "choice",
+     "form": "q",
+     "text": "___ you see Anna yesterday?",
+     "options": [
+      "Do",
+      "Were",
+      "Did",
+      "Was"
+     ],
+     "answer": "Did",
+     "explain": "Did + subject + base verb?",
+     "explainUk": "Did + підмет + початкова форма дієслова?"
+    },
+    {
+     "type": "gap",
+     "form": "pos",
+     "text": "She ___ (visit) her grandmother last weekend.",
+     "answers": [
+      "visited"
+     ],
+     "explain": "Regular verb: add -ed.",
+     "explainUk": "Правильне дієслово: додаємо -ed."
+    },
+    {
+     "type": "gap",
+     "form": "neg",
+     "text": "She ___ (not / call) me yesterday.",
+     "answers": [
+      "didn't call",
+      "did not call"
+     ],
+     "explain": "didn't + base verb without -ed.",
+     "explainUk": "didn't + початкова форма дієслова без -ed."
+    },
+    {
+     "type": "build",
+     "form": "q",
+     "words": "you / like / the film",
+     "answers": [
+      "Did you like the film?"
+     ],
+     "explain": "Did + subject + base verb?",
+     "explainUk": "Did + підмет + початкова форма дієслова?"
+    },
+    {
+     "type": "choice",
+     "form": "pos",
+     "text": "I ___ a new phone last month.",
+     "options": [
+      "bought",
+      "buy",
+      "buyed",
+      "was buy"
+     ],
+     "answer": "bought",
+     "explain": "Buy is irregular: buy → bought.",
+     "explainUk": "Buy — неправильне дієслово: buy → bought."
+    },
+    {
+     "type": "choice",
+     "form": "neg",
+     "text": "He ___ at work on Friday.",
+     "options": [
+      "didn't be",
+      "weren't",
+      "wasn't",
+      "didn't was"
+     ],
+     "answer": "wasn't",
+     "explain": "Be does not use didn't. He: wasn't.",
+     "explainUk": "Дієслово be не вживається з didn't. He (він): wasn't."
+    },
+    {
+     "type": "choice",
+     "form": "q",
+     "text": "Where ___ you last night?",
+     "options": [
+      "did",
+      "was",
+      "are",
+      "were"
+     ],
+     "answer": "were",
+     "explain": "Be makes questions without did: Where were you?",
+     "explainUk": "Дієслово be утворює питання без did: Where were you?"
+    },
+    {
+     "type": "gap",
+     "form": "pos",
+     "text": "He ___ (see) that film two days ago.",
+     "answers": [
+      "saw"
+     ],
+     "explain": "See is irregular: see → saw.",
+     "explainUk": "See — неправильне дієслово: see → saw."
+    },
+    {
+     "type": "gap",
+     "form": "neg",
+     "text": "We ___ (not / go) to school last Monday.",
+     "answers": [
+      "didn't go",
+      "did not go"
+     ],
+     "explain": "didn't + base verb: didn't go, not didn't went.",
+     "explainUk": "didn't + початкова форма дієслова: didn't go, а не didn't went."
+    },
+    {
+     "type": "build",
+     "form": "q",
+     "words": "what / she / buy",
+     "answers": [
+      "What did she buy?"
+     ],
+     "explain": "Question word + did + subject + base verb.",
+     "explainUk": "Питальне слово + did + підмет + початкова форма дієслова."
+    },
+    {
+     "type": "choice",
+     "form": "pos",
+     "text": "They ___ at home last night.",
+     "options": [
+      "was",
+      "did",
+      "are",
+      "were"
+     ],
+     "answer": "were",
+     "explain": "Be in the past: I / he / she / it was, you / we / they were.",
+     "explainUk": "Be у минулому часі: I / he / she / it was, you / we / they were."
+    },
+    {
+     "type": "choice",
+     "form": "neg",
+     "text": "They ___ the test last week.",
+     "options": [
+      "didn't pass",
+      "didn't passed",
+      "not passed",
+      "weren't pass"
+     ],
+     "answer": "didn't pass",
+     "explain": "didn't + base verb without -ed.",
+     "explainUk": "didn't + початкова форма дієслова без -ed."
+    },
+    {
+     "type": "choice",
+     "form": "q",
+     "text": "When ___ he arrive yesterday?",
+     "options": [
+      "did",
+      "was",
+      "does",
+      "were"
+     ],
+     "answer": "did",
+     "explain": "Question word + did + subject + base verb.",
+     "explainUk": "Питальне слово + did + підмет + початкова форма дієслова."
+    },
+    {
+     "type": "gap",
+     "form": "pos",
+     "text": "We ___ (stop) at a small café.",
+     "answers": [
+      "stopped"
+     ],
+     "explain": "Short verb ending in consonant-vowel-consonant: double the last letter. Stop → stopped.",
+     "explainUk": "Коротке дієслово, що закінчується на приголосну, голосну і приголосну: остання літера подвоюється. Stop → stopped."
+    },
+    {
+     "type": "gap",
+     "form": "neg",
+     "text": "I ___ (not / be) tired last night.",
+     "answers": [
+      "wasn't",
+      "was not"
+     ],
+     "explain": "Be does not use didn't. I: wasn't.",
+     "explainUk": "Дієслово be не вживається з didn't. I (я): wasn't."
+    },
+    {
+     "type": "build",
+     "form": "q",
+     "words": "she / be / at home / yesterday",
+     "answers": [
+      "Was she at home yesterday?"
+     ],
+     "explain": "Be makes questions without did: Was she ...?",
+     "explainUk": "Дієслово be утворює питання без did: Was she ...?"
+    }
+   ]
+  }
+ ]
+}

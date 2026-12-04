@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#eef1f6">
+<meta name="format-detection" content="telephone=no">
+<title>English Tenses Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: one 720px column, built phone-first. Sticky tabs, a score strip, then question cards. Light theme only. */
+  --bg: #eef1f6;
+  --surface: #ffffff;
+  --ink: #18202e;
+  --muted: #5b6678;
+  --line: #d5dbe6;
+  --accent: #0b6bf2;
+  --accent-soft: #e1edfe;
+  --good: #1c7a4a;
+  --good-soft: #e0f3e8;
+  --bad: #b3321f;
+  --bad-soft: #fbe6e1;
+  --go: #2fd65f;        /* bright green: the buttons that move you on (Next, Copy, Show) */
+  --go-press: #22b94c;
+  --go-ink: #06290f;
+  --off: #838c9c;       /* dark grey: options that were not chosen, after you answer */
+  --quiet: #e4e8f0;     /* fill for answer options and secondary buttons */
+  --font-display: "Bricolage Grotesque", -apple-system, "Helvetica Neue", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", -apple-system, "Helvetica Neue", system-ui, sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+header h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.1;
+  margin: 0 0 6px;
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+}
+header p { margin: 0; color: var(--muted); }
+.back { min-height: 40px; padding: 6px 14px; font-size: 15px; margin-bottom: 12px; }
+.notice { margin: 0; padding: 10px 14px; border-radius: 10px; background: var(--bad-soft); color: var(--bad); font-weight: 700; }
+
+/* The list of tests */
+.picks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.pick {
+  width: 100%;
+  background: var(--surface);
+  border: 0;
+  border-radius: 14px;
+  padding: 14px 16px;
+  min-height: 64px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.pick:active { background: var(--accent-soft); }
+.pick-title { font-family: var(--font-display); font-weight: 700; font-size: 19px; line-height: 1.2; }
+.pick-desc { color: var(--muted); font-size: 15px; }
+.pick-meta { color: var(--good); font-size: 14px; font-weight: 700; margin-top: 4px; }
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  margin: 0;
+}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Tabs */
+.tabs {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--bg);
+  margin: 0 -16px;
+  padding: 8px 16px;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--line);
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 7px 5px;
+  min-height: 62px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2px;
+  flex: 1 0 76px;
+  min-width: 0;
+}
+.tab .name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(11.5px, 3.25vw, 15px);
+  line-height: 1.15;
+}
+.tab .count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tab[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.tab[aria-selected="true"] .name { color: var(--accent); }
+.tab:active { background: var(--accent-soft); }
+
+/* Sections */
+.section { display: none; flex-direction: column; gap: 14px; }
+.section.active { display: flex; }
+.section h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24px;
+  margin: 0;
+}
+.section h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 19px;
+  margin: 0;
+}
+.use { margin: 2px 0 0; color: var(--muted); }
+
+.card {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.score-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+.score-num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.note { color: var(--muted); font-size: 15px; margin: 0; }
+.bar { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .25s ease; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  padding: 3px 10px 3px 4px;
+  border: 1.5px solid var(--line);
+  border-radius: 99px;
+  font-variant-numeric: tabular-nums;
+}
+.sym {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+}
+.verdict { margin: 0; font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn {
+  background: var(--quiet);
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 16px;
+  min-height: 44px;
+  font-size: 16px;
+}
+.btn:active { background: var(--line); }
+.btn.primary { background: var(--go); color: var(--go-ink); font-weight: 700; }
+.btn.primary:active { background: var(--go-press); }
+.btn.primary[data-check] { background: var(--accent); color: var(--surface); }
+.btn.primary[data-check]:active { background: var(--accent); opacity: .8; }
+.btn[disabled] { opacity: .45; cursor: default; }
+.btn[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+
+details.rule {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 0 14px;
+}
+details.rule summary { cursor: pointer; font-weight: 700; padding: 11px 0; min-height: 44px; }
+.rule-rows { display: flex; flex-direction: column; gap: 8px; margin: 0 0 14px; }
+.rule-row { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; }
+.rule-row em { color: var(--muted); font-style: normal; display: block; font-size: 15px; }
+
+/* Questions */
+.questions { display: flex; flex-direction: column; gap: 12px; list-style: none; margin: 0; padding: 0; }
+.q {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-left-width: 5px;
+  border-radius: 12px;
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.q.ok { border-left-color: var(--good); }
+.q.no { border-left-color: var(--bad); }
+.q-head { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+.q-num { font-variant-numeric: tabular-nums; font-weight: 700; }
+.q-form { display: inline-flex; align-items: center; gap: 6px; }
+.sentence { margin: 0; font-size: 19px; line-height: 1.75; }
+.task { margin: 0; color: var(--muted); font-size: 15px; }
+.words { margin: 0; font-size: 19px; font-weight: 700; }
+.gap {
+  display: inline-block;
+  min-width: 4.5em;
+  border-bottom: 2px solid var(--muted);
+  text-align: center;
+  font-weight: 700;
+  padding: 0 4px;
+  line-height: 1.3;
+}
+.gap:empty::before { content: "\00a0"; }
+.gap.ok { color: var(--good); border-color: var(--good); }
+.gap.no { color: var(--bad); border-color: var(--bad); text-decoration: line-through; }
+
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 350px) { .opts { grid-template-columns: 1fr; } }
+.opt {
+  background: var(--quiet);
+  color: var(--ink);
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  min-height: 48px;
+  text-align: left;
+  font-size: 17px;
+  font-weight: 700;
+}
+.opt:not([disabled]):active { background: var(--accent-soft); color: var(--accent); }
+.opt[disabled] { cursor: default; opacity: 1; background: var(--off); color: var(--surface); -webkit-text-fill-color: var(--surface); font-weight: 400; }
+.opt.ok { background: var(--good); color: var(--surface); font-weight: 700; }
+.opt.no { background: var(--bad); color: var(--surface); font-weight: 700; }
+.opt.ok::before { content: "\2713\00a0"; }
+.opt.no::before { content: "\2717\00a0"; }
+
+.type-row { display: flex; flex-wrap: wrap; gap: 8px; }
+input[type="text"], textarea {
+  font: inherit;
+  font-size: 17px; /* 16px or more: Safari on iPhone does not zoom in on focus */
+  color: var(--ink);
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 10px;
+  min-width: 0;
+  margin: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+input[type="text"]:focus, textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+input[disabled] { -webkit-text-fill-color: var(--ink); opacity: 1; }
+input.inline { width: 10.5em; max-width: 100%; padding: 4px 8px; font-weight: 700; }
+input.full { flex: 1 1 220px; min-height: 44px; }
+input.ok { border-color: var(--good); background: var(--good-soft); }
+input.no { border-color: var(--bad); background: var(--bad-soft); }
+textarea { width: 100%; min-height: 110px; resize: vertical; line-height: 1.35; font-size: 16px; word-break: break-all; }
+label.field { display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: 15px; }
+label.field input { font-weight: 400; min-height: 44px; }
+
+.fb { margin: 0; padding: 9px 12px; border-radius: 10px; font-size: 16px; }
+.fb.ok { background: var(--good-soft); }
+.fb.no { background: var(--bad-soft); }
+.fb strong.mark { margin-right: 4px; }
+.fb.ok strong.mark { color: var(--good); }
+.fb.no strong.mark { color: var(--bad); }
+.fb .why { display: block; color: var(--muted); margin-top: 2px; }
+.fb .why b { color: var(--ink); }
+.uk { margin-top: 4px; }
+.uk summary { cursor: pointer; color: var(--accent); font-weight: 700; font-size: 15px; padding: 9px 0 5px; }
+.uk span { display: block; padding-bottom: 2px; }
+
+.next-row { display: flex; justify-content: flex-end; }
+
+/* The cat that appears when a whole section is correct */
+.cheer-slot:empty { display: none; }
+.cheer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff0d9;
+  border-radius: 16px;
+  padding: 12px 16px 8px 6px;
+}
+.cat { flex: none; width: 136px; height: auto; overflow: visible; }
+.bubble {
+  position: relative;
+  margin: 0;
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 12px 16px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 23px;
+  line-height: 1.15;
+}
+.bubble::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 50%;
+  margin-top: -9px;
+  border: 9px solid transparent;
+  border-left: 0;
+  border-right-color: var(--surface);
+}
+.bubble small { display: block; margin-top: 4px; font-family: var(--font-body); font-weight: 400; font-size: 14px; color: var(--muted); }
+.cat-all { animation: cat-hop 1.5s ease-in-out infinite; }
+.cat .tail { transform-origin: 138px 144px; animation: cat-wag .45s ease-in-out infinite alternate; }
+.cat .wave { transform-origin: 128px 124px; animation: cat-wave .35s ease-in-out infinite alternate; }
+.cat .head { transform-origin: 100px 110px; animation: cat-nod 1.5s ease-in-out infinite; }
+.cat .star { animation: cat-star 1.2s ease-in-out infinite; }
+.cat .s2 { animation-delay: .4s; }
+.cat .s3 { animation-delay: .8s; }
+.cheer.fresh { animation: cheer-in .55s cubic-bezier(.2, 1.5, .4, 1) both; }
+.cheer.fresh .bubble { animation: cheer-in .5s .25s cubic-bezier(.2, 1.5, .4, 1) both; }
+@keyframes cat-hop { 0%, 55%, 100% { transform: translateY(0); } 25% { transform: translateY(-12px); } 75% { transform: translateY(-5px); } }
+@keyframes cat-wag { from { transform: rotate(-10deg); } to { transform: rotate(16deg); } }
+@keyframes cat-wave { from { transform: rotate(-6deg); } to { transform: rotate(18deg); } }
+@keyframes cat-nod { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes cat-star { 0%, 100% { transform: scale(.4); opacity: .3; } 50% { transform: scale(1); opacity: 1; } }
+@keyframes cheer-in { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .cat-all, .cat .tail, .cat .wave, .cat .head, .cat .star, .cheer.fresh, .cheer.fresh .bubble { animation: none; }
+}
+
+/* Results */
+table.sum { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 15px; }
+table.sum th, table.sum td { padding: 7px 4px; text-align: center; border-bottom: 1px solid var(--line); }
+table.sum th:first-child, table.sum td:first-child { text-align: left; }
+table.sum thead th { color: var(--muted); font-weight: 400; }
+table.sum tbody th { font-weight: 400; }
+table.sum tr.all th, table.sum tr.all td { font-weight: 700; border-bottom: 0; }
+table.sum .sym { margin: 0 auto; }
+.status { margin: 0; font-size: 15px; min-height: 1.4em; }
+.send-box { display: flex; flex-direction: column; gap: 10px; }
+a.btn { display: inline-flex; align-items: center; text-decoration: none; color: var(--ink); }
+.status.ok { color: var(--good); font-weight: 700; }
+.status.no { color: var(--bad); font-weight: 700; }
+.saved { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.saved li { display: flex; gap: 8px; }
+.saved .open { flex: 1 1 auto; min-width: 0; text-align: left; display: flex; flex-direction: column; gap: 0; line-height: 1.3; }
+.saved .open small { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.saved .del { flex: none; width: 44px; padding: 0; color: var(--muted); }
+.saved .btn { -webkit-text-fill-color: currentColor; }
+.rv-title { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 6px; }
+.rv-title span { font-family: var(--font-body); font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.review .q { padding: 10px 12px 12px; gap: 6px; }
+.review .q.none { border-left-color: var(--muted); }
+.review .sentence { font-size: 17px; line-height: 1.6; }
+.review .verd { margin: 0; font-size: 15px; }
+.review .verd.ok { color: var(--good); font-weight: 700; }
+.review .verd.no b:first-child { color: var(--bad); }
+.review .verd.none b:first-child { color: var(--muted); }
+.ans { font-weight: 700; }
+.ans.ok { color: var(--good); }
+.ans.no { color: var(--bad); text-decoration: line-through; }
+.only-wrong .review .q.ok { display: none; }
+[hidden] { display: none !important; }
+
+@media (hover: hover) {
+  .btn:not([disabled]):not(.primary):hover { background: var(--line); }
+  .btn.primary:not([disabled]):hover { background: var(--go-press); }
+  .btn.primary[data-check]:not([disabled]):hover { background: var(--accent); opacity: .88; }
+  .opt:not([disabled]):hover { background: var(--accent-soft); color: var(--accent); }
+  .tab:hover { border-color: var(--accent); }
+  .pick:hover { background: var(--accent-soft); }
+}
+@media (min-width: 600px) {
+  header h1 { font-size: 34px; }
+  .tab { padding: 9px 10px; }
+  .card, .q { padding-left: 16px; padding-right: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <button type="button" class="btn back" id="back" data-home="1" hidden>← All tests</button>
+    <h1 id="title">English Tenses Test</h1>
+    <p id="intro" hidden></p>
+  </header>
+  <p class="notice" id="notice" role="alert" hidden></p>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Test sections" hidden></nav>
+  <main id="sections"><p class="note">Loading…</p></main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* Address used in the Telegram link. Empty: this page's own address. */
+  var BASE_URL = "";
+  var SITE_TITLE = "English tests";
+  var BUILTIN_ID = "english-tenses-1";
+
+  var FORMS = {
+    pos: { label: "Positive", sym: "+" },
+    neg: { label: "Negative", sym: "−" },
+    q:   { label: "Question", sym: "?" }
+  };
+  var FORM_KEYS = ["pos", "neg", "q"];
+
+  /* ---------- the built-in test ----------
+     More tests live in the tests/ folder as JSON files; see TEST-FORMAT.md. */
+  var TENSES = [
+    {
+      id: "present-simple",
+      name: "Present Simple",
+      uk: "Present Simple (теперішній простий час)",
+      use: "Habits, routines and facts. Signal words: every day, usually, often, on Mondays.",
+      rule: [
+        ["pos", "I / you / we / they work. He / she / it works.", "She works in a bank."],
+        ["neg", "don't + verb. He / she / it: doesn't + verb.", "She doesn't work on Sundays."],
+        ["q", "Do / Does + subject + verb?", "Does she work here?"]
+      ],
+      pos: [
+        { t: "c", s: "My sister ___ in a bank.", o: ["work", "works", "working", "is work"], a: "works", e: "He, she, it: add -s to the verb. My sister = she.", u: "Для he, she, it до дієслова додаємо -s. My sister = she (вона)." },
+        { t: "g", s: "He ___ (watch) TV every evening.", a: ["watches"], e: "After -ch, -sh, -s, -x and -o add -es: watch → watches.", u: "Після -ch, -sh, -s, -x та -o додаємо -es: watch → watches." },
+        { t: "c", s: "We usually ___ dinner at seven o'clock.", o: ["has", "having", "have", "are have"], a: "have", e: "We: the verb has no -s, so have stays have.", u: "We (ми): дієслово без -s, тому have залишається have." },
+        { t: "g", s: "Anna ___ (study) English on Mondays.", a: ["studies"], e: "Consonant + y changes to -ies: study → studies.", u: "Приголосна + y змінюється на -ies: study → studies." },
+        { t: "c", s: "The train ___ at 8:15 every morning.", o: ["leave", "is leave", "leaving", "leaves"], a: "leaves", e: "The train = it, so add -s: leaves.", u: "The train = it, тому додаємо -s: leaves." },
+        { t: "g", s: "My parents ___ (live) in a small town.", a: ["live"], e: "My parents = they, so the verb has no -s.", u: "My parents = they (вони), тому дієслово без -s." }
+      ],
+      neg: [
+        { t: "c", s: "I ___ coffee in the evening.", o: ["doesn't drink", "don't drink", "not drink", "am not drink"], a: "don't drink", e: "I, you, we, they: don't + verb.", u: "Для I, you, we, they: don't + дієслово." },
+        { t: "g", s: "She ___ (not / eat) meat.", a: ["doesn't eat", "does not eat"], e: "He, she, it: doesn't + verb without -s.", u: "Для he, she, it: doesn't + дієслово без -s." },
+        { t: "c", s: "Tom ___ football on Sundays.", o: ["don't play", "doesn't plays", "isn't play", "doesn't play"], a: "doesn't play", e: "After doesn't the verb has no -s: doesn't play.", u: "Після doesn't дієслово не має -s: doesn't play." },
+        { t: "g", s: "We ___ (not / work) on Saturdays.", a: ["don't work", "do not work"], e: "We: don't + verb.", u: "We (ми): don't + дієслово." },
+        { t: "c", s: "My cat ___ milk.", o: ["doesn't like", "don't like", "doesn't likes", "not likes"], a: "doesn't like", e: "My cat = it: doesn't + verb without -s.", u: "My cat = it: doesn't + дієслово без -s." },
+        { t: "g", s: "He ___ (not / have) a car.", a: ["doesn't have", "does not have"], e: "After doesn't use have, not has.", u: "Після doesn't вживаємо have, а не has." }
+      ],
+      q: [
+        { t: "c", s: "___ you speak German?", o: ["Does", "Are", "Do", "Is"], a: "Do", e: "I, you, we, they: Do + subject + verb?", u: "Для I, you, we, they: Do + підмет + дієслово?" },
+        { t: "b", w: "she / work / here", a: ["Does she work here?"], e: "She: Does + subject + verb without -s?", u: "She (вона): Does + підмет + дієслово без -s?" },
+        { t: "c", s: "Where ___ your brother live?", o: ["do", "does", "is", "are"], a: "does", e: "Your brother = he: question word + does + subject + verb.", u: "Your brother = he (він): питальне слово + does + підмет + дієслово." },
+        { t: "b", w: "you / like / pizza", a: ["Do you like pizza?"], e: "You: Do + subject + verb?", u: "You (ти / ви): Do + підмет + дієслово?" },
+        { t: "c", s: "___ Maria play the piano?", o: ["Do", "Is", "Are", "Does"], a: "Does", e: "Maria = she: Does + subject + verb?", u: "Maria = she (вона): Does + підмет + дієслово?" },
+        { t: "b", w: "what time / the film / start", a: ["What time does the film start?"], e: "The film = it: question word + does + subject + verb.", u: "The film = it: питальне слово + does + підмет + дієслово." }
+      ]
+    },
+    {
+      id: "present-continuous",
+      name: "Present Continuous",
+      uk: "Present Continuous (теперішній тривалий час)",
+      use: "Actions happening now or around now. Signal words: now, right now, at the moment, Look!",
+      rule: [
+        ["pos", "am / is / are + verb-ing", "She is reading a book."],
+        ["neg", "am not / isn't / aren't + verb-ing", "She isn't reading a book."],
+        ["q", "Am / Is / Are + subject + verb-ing?", "Is she reading a book?"]
+      ],
+      pos: [
+        { t: "c", s: "Look! It ___.", o: ["rains", "raining", "is raining", "are raining"], a: "is raining", e: "Look! shows the action is happening now: is + verb-ing.", u: "Look! (Дивись!) показує, що дія відбувається зараз: is + дієслово з -ing." },
+        { t: "g", s: "She ___ (read) a book right now.", a: ["is reading", "'s reading"], e: "She: is + verb-ing.", u: "She (вона): is + дієслово з -ing." },
+        { t: "c", s: "The children ___ in the garden at the moment.", o: ["is playing", "plays", "playing", "are playing"], a: "are playing", e: "The children = they: are + verb-ing.", u: "The children = they (вони): are + дієслово з -ing." },
+        { t: "g", s: "I ___ (write) an email now.", a: ["am writing", "'m writing"], e: "I: am + verb-ing. Drop the final -e: write → writing.", u: "I (я): am + дієслово з -ing. Кінцева -e зникає: write → writing." },
+        { t: "c", s: "Be quiet, please. The baby ___.", o: ["is sleeping", "sleeps", "are sleeping", "sleeping"], a: "is sleeping", e: "The action is happening now. The baby: is + verb-ing.", u: "Дія відбувається зараз. The baby (немовля): is + дієслово з -ing." },
+        { t: "g", s: "We ___ (sit) in a café at the moment.", a: ["are sitting", "'re sitting"], e: "We: are + verb-ing. Double the t: sit → sitting.", u: "We (ми): are + дієслово з -ing. Літера t подвоюється: sit → sitting." }
+      ],
+      neg: [
+        { t: "c", s: "He ___ today. He is at home.", o: ["doesn't working", "isn't working", "not working", "aren't working"], a: "isn't working", e: "He: isn't + verb-ing.", u: "He (він): isn't + дієслово з -ing." },
+        { t: "g", s: "I ___ (not / watch) TV now.", a: ["am not watching", "'m not watching"], e: "I: am not + verb-ing. There is no short form of am not.", u: "I (я): am not + дієслово з -ing. Для am not немає скороченої форми." },
+        { t: "c", s: "They ___ to us right now.", o: ["isn't listening", "don't listening", "aren't listening", "not listen"], a: "aren't listening", e: "They: aren't + verb-ing.", u: "They (вони): aren't + дієслово з -ing." },
+        { t: "g", s: "She ___ (not / wear) a jacket today.", a: ["isn't wearing", "is not wearing", "'s not wearing"], e: "She: isn't + verb-ing.", u: "She (вона): isn't + дієслово з -ing." },
+        { t: "c", s: "We ___ dinner right now. We are still at work.", o: ["isn't having", "don't having", "not have", "aren't having"], a: "aren't having", e: "We: aren't + verb-ing.", u: "We (ми): aren't + дієслово з -ing." },
+        { t: "g", s: "The dogs ___ (not / run) in the park now.", a: ["aren't running", "are not running"], e: "The dogs = they: aren't + verb-ing. Double the n: run → running.", u: "The dogs = they (вони): aren't + дієслово з -ing. Літера n подвоюється: run → running." }
+      ],
+      q: [
+        { t: "c", s: "___ you listening to me?", o: ["Do", "Are", "Is", "Does"], a: "Are", e: "You: Are + subject + verb-ing?", u: "You (ти / ви): Are + підмет + дієслово з -ing?" },
+        { t: "b", w: "what / you / do / now", a: ["What are you doing now?"], e: "Question word + are + you + verb-ing.", u: "Питальне слово + are + you + дієслово з -ing." },
+        { t: "c", s: "What ___ she cooking?", o: ["does", "are", "do", "is"], a: "is", e: "She: question word + is + subject + verb-ing.", u: "She (вона): питальне слово + is + підмет + дієслово з -ing." },
+        { t: "b", w: "he / sleep / now", a: ["Is he sleeping now?"], e: "He: Is + subject + verb-ing?", u: "He (він): Is + підмет + дієслово з -ing?" },
+        { t: "c", s: "Why ___ the children crying?", o: ["are", "is", "do", "does"], a: "are", e: "The children = they: question word + are + subject + verb-ing.", u: "The children = they (вони): питальне слово + are + підмет + дієслово з -ing." },
+        { t: "b", w: "where / they / go", a: ["Where are they going?"], e: "Question word + are + they + verb-ing.", u: "Питальне слово + are + they + дієслово з -ing." }
+      ]
+    },
+    {
+      id: "past-simple",
+      name: "Past Simple",
+      uk: "Past Simple (минулий простий час)",
+      use: "Finished actions in the past. Signal words: yesterday, last week, two days ago, in 2020.",
+      rule: [
+        ["pos", "verb + -ed, or an irregular form (go → went). Be: was / were.", "She visited us. They were at home."],
+        ["neg", "didn't + base verb. Be: wasn't / weren't.", "She didn't visit us. They weren't at home."],
+        ["q", "Did + subject + base verb? Be: Was / Were + subject?", "Did she visit you? Were they at home?"]
+      ],
+      pos: [
+        { t: "c", s: "Yesterday we ___ to the cinema.", o: ["go", "goed", "went", "gone"], a: "went", e: "Go is irregular: go → went.", u: "Go — неправильне дієслово: go → went." },
+        { t: "g", s: "She ___ (visit) her grandmother last weekend.", a: ["visited"], e: "Regular verb: add -ed.", u: "Правильне дієслово: додаємо -ed." },
+        { t: "c", s: "I ___ a new phone last month.", o: ["bought", "buy", "buyed", "was buy"], a: "bought", e: "Buy is irregular: buy → bought.", u: "Buy — неправильне дієслово: buy → bought." },
+        { t: "g", s: "He ___ (see) that film two days ago.", a: ["saw"], e: "See is irregular: see → saw.", u: "See — неправильне дієслово: see → saw." },
+        { t: "c", s: "They ___ at home last night.", o: ["was", "did", "are", "were"], a: "were", e: "Be in the past: I / he / she / it was, you / we / they were.", u: "Be у минулому часі: I / he / she / it was, you / we / they were." },
+        { t: "g", s: "We ___ (stop) at a small café.", a: ["stopped"], e: "Short verb ending in consonant-vowel-consonant: double the last letter. Stop → stopped.", u: "Коротке дієслово, що закінчується на приголосну, голосну і приголосну: остання літера подвоюється. Stop → stopped." }
+      ],
+      neg: [
+        { t: "c", s: "I ___ breakfast this morning.", o: ["didn't had", "didn't have", "don't had", "wasn't have"], a: "didn't have", e: "didn't + base verb: didn't have, not didn't had.", u: "didn't + початкова форма дієслова: didn't have, а не didn't had." },
+        { t: "g", s: "She ___ (not / call) me yesterday.", a: ["didn't call", "did not call"], e: "didn't + base verb without -ed.", u: "didn't + початкова форма дієслова без -ed." },
+        { t: "c", s: "He ___ at work on Friday.", o: ["didn't be", "weren't", "wasn't", "didn't was"], a: "wasn't", e: "Be does not use didn't. He: wasn't.", u: "Дієслово be не вживається з didn't. He (він): wasn't." },
+        { t: "g", s: "We ___ (not / go) to school last Monday.", a: ["didn't go", "did not go"], e: "didn't + base verb: didn't go, not didn't went.", u: "didn't + початкова форма дієслова: didn't go, а не didn't went." },
+        { t: "c", s: "They ___ the test last week.", o: ["didn't pass", "didn't passed", "not passed", "weren't pass"], a: "didn't pass", e: "didn't + base verb without -ed.", u: "didn't + початкова форма дієслова без -ed." },
+        { t: "g", s: "I ___ (not / be) tired last night.", a: ["wasn't", "was not"], e: "Be does not use didn't. I: wasn't.", u: "Дієслово be не вживається з didn't. I (я): wasn't." }
+      ],
+      q: [
+        { t: "c", s: "___ you see Anna yesterday?", o: ["Do", "Were", "Did", "Was"], a: "Did", e: "Did + subject + base verb?", u: "Did + підмет + початкова форма дієслова?" },
+        { t: "b", w: "you / like / the film", a: ["Did you like the film?"], e: "Did + subject + base verb?", u: "Did + підмет + початкова форма дієслова?" },
+        { t: "c", s: "Where ___ you last night?", o: ["did", "was", "are", "were"], a: "were", e: "Be makes questions without did: Where were you?", u: "Дієслово be утворює питання без did: Where were you?" },
+        { t: "b", w: "what / she / buy", a: ["What did she buy?"], e: "Question word + did + subject + base verb.", u: "Питальне слово + did + підмет + початкова форма дієслова." },
+        { t: "c", s: "When ___ he arrive yesterday?", o: ["did", "was", "does", "were"], a: "did", e: "Question word + did + subject + base verb.", u: "Питальне слово + did + підмет + початкова форма дієслова." },
+        { t: "b", w: "she / be / at home / yesterday", a: ["Was she at home yesterday?"], e: "Be makes questions without did: Was she ...?", u: "Дієслово be утворює питання без did: Was she ...?" }
+      ]
+    }
+  ];
+
+
+  /* The built-in test in the same shape as a tests/*.json file. */
+  function builtinRaw() {
+    var typeName = { c: "choice", g: "gap", b: "build" };
+    return {
+      title: "English Tenses Test",
+      description: "Present Simple, Present Continuous and Past Simple. 54 questions.",
+      intro: "Three tenses, 18 questions each: 6 positive, 6 negative, 6 questions. When you finish, open Results to send your result.",
+      cheer: "Well done, Yana!",
+      sections: TENSES.map(function (t) {
+        var qs = [];
+        for (var i = 0; i < 6; i++) {
+          FORM_KEYS.forEach(function (f) {
+            var x = t[f][i];
+            var q = { type: typeName[x.t], form: f };
+            if (x.t === "c") { q.text = x.s; q.options = x.o; q.answer = x.a; }
+            else if (x.t === "g") { q.text = x.s; q.answers = x.a; }
+            else { q.words = x.w; q.answers = x.a; }
+            q.explain = x.e;
+            q.explainUk = x.u;
+            qs.push(q);
+          });
+        }
+        return {
+          name: t.name, nameUk: t.uk, use: t.use,
+          rule: t.rule.map(function (r) { return { form: r[0], text: r[1], example: r[2] }; }),
+          questions: qs
+        };
+      })
+    };
+  }
+
+  /* ---------- reading a test ---------- */
+  function str(v) { return typeof v === "string" ? v : ""; }
+
+  /* Checks a test and turns it into the shape the page works with. Throws a readable Error. */
+  function normalizeTest(raw, id) {
+    if (!raw || typeof raw !== "object" || !Array.isArray(raw.sections) || !raw.sections.length) {
+      throw new Error("The test has no sections.");
+    }
+    var test = {
+      id: id,
+      title: str(raw.title) || id,
+      description: str(raw.description),
+      intro: str(raw.intro),
+      cheer: str(raw.cheer) || "Well done!",
+      sections: [], byId: {}, total: 0, forms: []
+    };
+    raw.sections.forEach(function (rs, si) {
+      if (!rs || !Array.isArray(rs.questions) || !rs.questions.length) {
+        throw new Error("Section " + (si + 1) + " has no questions.");
+      }
+      var sec = {
+        key: "s" + si,
+        name: str(rs.name) || "Part " + (si + 1),
+        nameUk: str(rs.nameUk),
+        use: str(rs.use),
+        rule: [], items: [], forms: []
+      };
+      (Array.isArray(rs.rule) ? rs.rule : []).forEach(function (r) {
+        if (r && str(r.text)) sec.rule.push({ form: FORMS[r.form] ? r.form : "", text: r.text, example: str(r.example) });
+      });
+      rs.questions.forEach(function (rq, qi) {
+        var where = "Section " + (si + 1) + ", question " + (qi + 1) + ": ";
+        if (!rq || typeof rq !== "object") throw new Error(where + "it is not an object.");
+        var item = {
+          id: "q" + si + "-" + qi, n: qi + 1, sec: sec,
+          form: FORMS[rq.form] ? rq.form : "",
+          e: str(rq.explain), u: str(rq.explainUk)
+        };
+        if (rq.type === "choice") {
+          item.t = "c";
+          item.s = str(rq.text);
+          item.o = Array.isArray(rq.options) ? rq.options.map(String) : [];
+          item.a = String(rq.answer);
+          if (!item.s) throw new Error(where + "the text is missing.");
+          if (item.s.split("___").length > 2) throw new Error(where + "the text can have only one ___ gap.");
+          if (item.o.length < 2) throw new Error(where + "it needs at least two options.");
+          if (item.o.indexOf(item.a) === -1) throw new Error(where + "the answer is not one of the options.");
+        } else if (rq.type === "gap" || rq.type === "build") {
+          item.t = rq.type === "gap" ? "g" : "b";
+          item.a = (Array.isArray(rq.answers) ? rq.answers : []).map(String).filter(Boolean);
+          if (!item.a.length) throw new Error(where + "it needs at least one accepted answer.");
+          if (item.t === "g") {
+            item.s = str(rq.text);
+            if (item.s.split("___").length !== 2) throw new Error(where + "the text needs exactly one ___ gap.");
+          } else {
+            item.w = str(rq.words);
+            item.task = str(rq.task) || "Make a question from these words:";
+            if (!item.w) throw new Error(where + "the words are missing.");
+          }
+        } else {
+          throw new Error(where + 'unknown type "' + rq.type + '". Use choice, gap or build.');
+        }
+        if (item.form && sec.forms.indexOf(item.form) === -1) sec.forms.push(item.form);
+        sec.items.push(item);
+        test.byId[item.id] = item;
+        test.total++;
+      });
+      sec.forms = FORM_KEYS.filter(function (f) { return sec.forms.indexOf(f) !== -1; });
+      test.sections.push(sec);
+    });
+    test.forms = FORM_KEYS.filter(function (f) {
+      return test.sections.some(function (s) { return s.forms.indexOf(f) !== -1; });
+    });
+    return test;
+  }
+
+  /* ---------- storage (this browser only) ---------- */
+  var NAME_KEY = "english-tenses-name-v1";
+  var FRIENDS_KEY = "ett-friends-v2";
+  var LAST_KEY = "ett-last-test";
+  function progressKey(id) { return "ett-progress-" + id; }
+  function load(key, fallback) {
+    try { var v = JSON.parse(localStorage.getItem(key)); return v == null ? fallback : v; } catch (e) { return fallback; }
+  }
+  function store(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} }
+
+  var catalog = [];       /* [{id, title, description}] : the built-in test, then tests/index.json */
+  var loaded = {};        /* id -> test */
+  var cur = null;         /* the open test, or null on the list of tests */
+  var state = {};         /* answers of the open test */
+  var active = "s0";
+  var openFriend = null;
+  var friends = load(FRIENDS_KEY, []);
+  if (!Array.isArray(friends)) friends = [];
+  function save() { if (cur) store(progressKey(cur.id), state); }
+  function known(id) { return catalog.some(function (c) { return c.id === id; }); }
+
+  function loadTest(id) {
+    if (loaded[id]) return Promise.resolve(loaded[id]);
+    if (!/^[A-Za-z0-9][A-Za-z0-9_-]{0,60}$/.test(id)) return Promise.reject(new Error("This test is not on this site."));
+    var file = "tests/" + id + ".json";
+    return fetch(file, { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("The file " + file + " was not found.");
+      return r.text();
+    }).then(function (text) {
+      var raw;
+      try { raw = JSON.parse(text); } catch (e) { throw new Error("The file " + file + " is not valid JSON."); }
+      try { loaded[id] = normalizeTest(raw, id); } catch (e) { throw new Error(file + ": " + e.message); }
+      return loaded[id];
+    });
+  }
+
+  /* ---------- checking ---------- */
+  function norm(s) {
+    return String(s).toLowerCase()
+      .replace(/[’‘`ʼ´]/g, "'")
+      .replace(/[.?!,]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+  function noApos(s) { return s.replace(/'/g, ""); }
+  function checkTyped(item, raw) {
+    var v = norm(raw);
+    var exact = item.a.some(function (a) { return norm(a) === v; });
+    if (exact) return { ok: true };
+    var close = item.a.some(function (a) { return noApos(norm(a)) === noApos(v); });
+    if (close) return { ok: true, apos: true };
+    return { ok: false };
+  }
+  function rightAnswer(item) {
+    return item.t === "c" ? item.a : item.a.slice(0, 2).join("  or  ");
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function stats(sec, st) {
+    var s = { answered: 0, correct: 0, total: sec.items.length, f: {} };
+    sec.forms.forEach(function (k) { s.f[k] = { c: 0, t: 0 }; });
+    sec.items.forEach(function (item) {
+      if (item.form) s.f[item.form].t++;
+      var a = st[item.id];
+      if (!a) return;
+      s.answered++;
+      if (a.ok) { s.correct++; if (item.form) s.f[item.form].c++; }
+    });
+    return s;
+  }
+  function totalOf(test, st) {
+    var t = { answered: 0, correct: 0, total: test.total };
+    test.sections.forEach(function (sec) {
+      var s = stats(sec, st);
+      t.answered += s.answered;
+      t.correct += s.correct;
+    });
+    return t;
+  }
+
+  /* ---------- result codes ---------- */
+  function b64e(text) {
+    var bytes = new TextEncoder().encode(text), bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, ".").replace(/=+$/, "");
+  }
+  function b64d(s) {
+    s = s.replace(/-/g, "+").replace(/\./g, "/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  /* Answers are stored by position, so a test's questions and options must keep their order. */
+  function makeCode(name) {
+    var a = [];
+    cur.sections.forEach(function (sec) {
+      sec.items.forEach(function (item) {
+        var s = state[item.id];
+        if (!s) { a.push(null); return; }
+        a.push(item.t === "c" ? item.o.indexOf(s.v) : String(s.v).slice(0, 120));
+      });
+    });
+    return "ETT2:" + b64e(JSON.stringify({ t: cur.id, n: name, d: Date.now(), a: a })) + ":END";
+  }
+  /* Returns {code, t, n, d, a} or {error}. ETT1 codes come from the first version of the built-in test. */
+  function parseCode(text) {
+    var flat = String(text).replace(/\s+/g, "");
+    var m = flat.match(/ETT([12]):([A-Za-z0-9.\-]+):END/);
+    if (!m) {
+      if (/ETT[12]:/.test(flat)) return { error: "The code is not complete. Copy the whole message and paste it again." };
+      return { error: "There is no result code in this text. Paste the whole message from your friend." };
+    }
+    var p;
+    try { p = JSON.parse(b64d(m[2])); } catch (e) { p = null; }
+    if (!p || !Array.isArray(p.a)) return { error: "This code is damaged. Ask your friend to send the result again." };
+    return {
+      code: "ETT" + m[1] + ":" + m[2] + ":END",
+      t: m[1] === "1" ? BUILTIN_ID : str(p.t),
+      n: (str(p.n).trim() || "No name").slice(0, 60),
+      d: typeof p.d === "number" ? p.d : 0,
+      a: p.a
+    };
+  }
+  function evaluate(test, a) {
+    if (a.length !== test.total) return null;
+    var st = {}, i = 0;
+    test.sections.forEach(function (sec) {
+      sec.items.forEach(function (item) {
+        var v = a[i++];
+        if (v === null || v === undefined) return;
+        if (item.t === "c") {
+          if (typeof v !== "number" || item.o[v] === undefined) return;
+          st[item.id] = { v: item.o[v], ok: item.o[v] === item.a };
+        } else {
+          if (typeof v !== "string" || !v) return;
+          v = v.slice(0, 120);
+          st[item.id] = { v: v, ok: checkTyped(item, v).ok };
+        }
+      });
+    });
+    return st;
+  }
+  /* Resolves {code, n, d, st, test}; rejects with an Error the reader can act on. */
+  function resolveCode(text) {
+    var p = parseCode(text);
+    if (p.error) return Promise.reject(new Error(p.error));
+    return loadTest(p.t).then(function (test) {
+      var st = evaluate(test, p.a);
+      if (!st) throw new Error("This result does not match the test \"" + test.title + "\" as it is now. The test was probably changed after the result was sent.");
+      return { code: p.code, n: p.n, d: p.d, st: st, test: test };
+    }, function () {
+      throw new Error("This result is for a test that is not on this site" + (p.t ? " (" + p.t + ")." : "."));
+    });
+  }
+  function dateText(d) {
+    if (!d) return "";
+    try { return new Date(d).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }); }
+    catch (e) { return new Date(d).toDateString(); }
+  }
+
+  /* ---------- rendering: test ---------- */
+  var tabsEl = document.getElementById("tabs");
+  var sectionsEl = document.getElementById("sections");
+  var titleEl = document.getElementById("title");
+  var introEl = document.getElementById("intro");
+  var backEl = document.getElementById("back");
+  var noticeEl = document.getElementById("notice");
+
+  function secByKey(key) {
+    for (var i = 0; i < cur.sections.length; i++) if (cur.sections[i].key === key) return cur.sections[i];
+    return null;
+  }
+  function symHTML(form) { return '<span class="sym" aria-hidden="true">' + FORMS[form].sym + "</span>"; }
+  function headHTML(item) {
+    return '<div class="q-head"><span class="q-num">' + item.n + " / " + item.sec.items.length + "</span>" +
+           (item.form ? '<span class="q-form">' + symHTML(item.form) + FORMS[item.form].label + "</span>" : "") + "</div>";
+  }
+  function sentenceHTML(text, gap) {
+    var p = text.split("___");
+    return '<p class="sentence">' + esc(p[0]) + (p.length > 1 ? gap + esc(p[1]) : "") + "</p>";
+  }
+
+  function questionHTML(item) {
+    var st = state[item.id];
+    var cls = "q" + (st ? (st.ok ? " ok" : " no") : "");
+    var h = '<li class="' + cls + '" id="' + item.id + '">' + headHTML(item);
+
+    if (item.t === "c") {
+      h += sentenceHTML(item.s, st
+        ? '<span class="gap ' + (st.ok ? "ok" : "no") + '">' + esc(st.v) + "</span>"
+        : '<span class="gap"></span>');
+      h += '<div class="opts">';
+      item.o.forEach(function (o, i) {
+        var oc = "opt";
+        if (st) {
+          if (o === item.a) oc += " ok";
+          else if (o === st.v) oc += " no";
+        }
+        h += '<button type="button" class="' + oc + '" data-q="' + item.id + '" data-o="' + i + '"' +
+             (st ? " disabled" : "") + ">" + esc(o) + "</button>";
+      });
+      h += "</div>";
+    } else {
+      var inputCls = (item.t === "g" ? "inline" : "full") + (st ? (st.ok ? " ok" : " no") : "");
+      var input = '<input type="text" id="in-' + item.id + '" class="' + inputCls + '" data-q="' + item.id + '"' +
+                  ' autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done"' +
+                  ' aria-label="Your answer"' +
+                  (item.t === "b" ? ' placeholder="Type your answer"' : "") +
+                  (st ? ' value="' + esc(st.v) + '" disabled' : "") + ">";
+      var checkBtn = st ? "" : '<button type="button" class="btn primary" data-check="' + item.id + '">Check</button>';
+      if (item.t === "g") {
+        h += sentenceHTML(item.s, input);
+        if (checkBtn) h += '<div class="type-row">' + checkBtn + "</div>";
+      } else {
+        h += '<p class="task">' + esc(item.task) + "</p>";
+        h += '<p class="words">' + esc(item.w) + "</p>";
+        h += '<div class="type-row">' + input + checkBtn + "</div>";
+      }
+    }
+
+    if (st) {
+      h += '<div class="fb ' + (st.ok ? "ok" : "no") + '" role="status">';
+      if (st.ok) {
+        h += '<strong class="mark">✓ Correct.</strong>';
+        if (st.apos) h += " Remember the apostrophe: <strong>" + esc(item.a[0]) + "</strong>.";
+      } else {
+        h += '<strong class="mark">✗ Not quite.</strong> Correct answer: <strong>' + esc(rightAnswer(item)) + "</strong>";
+      }
+      if (item.e) h += '<span class="why"><b>' + esc(item.sec.name) + ".</b> " + esc(item.e) + "</span>";
+      if (!st.ok && item.u) {
+        h += '<details class="uk"><summary>Пояснення українською</summary>' +
+             '<span lang="uk"><b>' + esc(item.sec.nameUk || item.sec.name) + ".</b> " + esc(item.u) + "</span></details>";
+      }
+      h += "</div>";
+    }
+    return h + "</li>";
+  }
+
+  function scoreHTML(sec) {
+    var s = stats(sec, state);
+    var done = s.answered === s.total;
+    var wrong = s.answered - s.correct;
+    var h = '<div class="score-top"><span class="score-num">' + s.correct + " / " + s.total + " correct</span>" +
+            '<span class="note">' + s.answered + " of " + s.total + " answered</span></div>";
+    h += '<div class="bar" aria-hidden="true"><i style="width:' + (s.answered / s.total * 100) + '%"></i></div>';
+    if (sec.forms.length) {
+      h += '<div class="chips">';
+      sec.forms.forEach(function (f) {
+        h += '<span class="chip">' + symHTML(f) + FORMS[f].label + " " + s.f[f].c + " / " + s.f[f].t + "</span>";
+      });
+      h += "</div>";
+    }
+    if (done) {
+      var msg;
+      if (s.correct === s.total) {
+        msg = "All " + s.total + " correct. This section is solid.";
+      } else if (sec.forms.length > 1) {
+        var weak = sec.forms.slice().sort(function (a, b) { return s.f[a].c / s.f[a].t - s.f[b].c / s.f[b].t; })[0];
+        msg = "Section finished. Your weakest form here: " + FORMS[weak].label.toLowerCase() +
+              " (" + s.f[weak].c + " of " + s.f[weak].t + ").";
+      } else {
+        msg = "Section finished.";
+      }
+      h += '<p class="verdict">' + msg + "</p>";
+    }
+    h += '<div class="actions">' +
+         '<button type="button" class="btn" data-retry="' + sec.key + '"' + (wrong ? "" : " disabled") + ">Retry wrong answers" + (wrong ? " (" + wrong + ")" : "") + "</button>" +
+         '<button type="button" class="btn" data-restart="' + sec.key + '"' + (s.answered ? "" : " disabled") + ">Restart section</button>" +
+         "</div>";
+    return h;
+  }
+
+  var CAT_SVG =
+    '<svg class="cat" viewBox="0 0 200 180" aria-hidden="true">' +
+    '<g transform="translate(26 34)"><path class="star s1" d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4 Z" fill="#ffc53d"/></g>' +
+    '<g transform="translate(180 62)"><path class="star s2" d="M0 -7 L1.9 -1.9 L7 0 L1.9 1.9 L0 7 L-1.9 1.9 L-7 0 L-1.9 -1.9 Z" fill="#ffc53d"/></g>' +
+    '<g transform="translate(20 128)"><path class="star s3" d="M0 -6 L1.6 -1.6 L6 0 L1.6 1.6 L0 6 L-1.6 1.6 L-6 0 L-1.6 -1.6 Z" fill="#ffc53d"/></g>' +
+    '<g class="cat-all">' +
+    '<path class="tail" d="M138 144 C 172 142 180 112 162 98" fill="none" stroke="#e07a12" stroke-width="13" stroke-linecap="round"/>' +
+    '<path d="M72 124 L50 98" fill="none" stroke="#f7931e" stroke-width="15" stroke-linecap="round"/>' +
+    '<circle cx="49" cy="97" r="6" fill="#ffe2bd"/>' +
+    '<g class="wave"><path d="M128 124 L150 98" fill="none" stroke="#f7931e" stroke-width="15" stroke-linecap="round"/>' +
+    '<circle cx="151" cy="97" r="6" fill="#ffe2bd"/></g>' +
+    '<ellipse cx="100" cy="134" rx="44" ry="36" fill="#f7931e"/>' +
+    '<ellipse cx="100" cy="142" rx="24" ry="24" fill="#ffe2bd"/>' +
+    '<ellipse cx="80" cy="167" rx="14" ry="8" fill="#ffe2bd"/>' +
+    '<ellipse cx="120" cy="167" rx="14" ry="8" fill="#ffe2bd"/>' +
+    '<g class="head">' +
+    '<path d="M66 52 L60 14 L92 34 Z" fill="#f7931e" stroke="#f7931e" stroke-width="5" stroke-linejoin="round"/>' +
+    '<path d="M134 52 L140 14 L108 34 Z" fill="#f7931e" stroke="#f7931e" stroke-width="5" stroke-linejoin="round"/>' +
+    '<path d="M70 44 L67 25 L82 36 Z" fill="#ff9fb0"/>' +
+    '<path d="M130 44 L133 25 L118 36 Z" fill="#ff9fb0"/>' +
+    '<circle cx="100" cy="70" r="42" fill="#f7931e"/>' +
+    '<ellipse cx="100" cy="84" rx="22" ry="16" fill="#ffe2bd"/>' +
+    '<circle cx="68" cy="80" r="7" fill="#ff8a70" opacity=".55"/>' +
+    '<circle cx="132" cy="80" r="7" fill="#ff8a70" opacity=".55"/>' +
+    '<path d="M73 66 q8 -11 16 0 M111 66 q8 -11 16 0" fill="none" stroke="#3a2a1a" stroke-width="4" stroke-linecap="round"/>' +
+    '<path d="M95 76 h10 l-5 6 z" fill="#ff7d95" stroke="#ff7d95" stroke-width="2" stroke-linejoin="round"/>' +
+    '<path d="M100 83 q-6 8 -12 2 M100 83 q6 8 12 2" fill="none" stroke="#3a2a1a" stroke-width="3" stroke-linecap="round"/>' +
+    '<path d="M60 84 L40 80 M60 90 L40 94 M140 84 L160 80 M140 90 L160 94" fill="none" stroke="#3a2a1a" stroke-width="2" stroke-linecap="round" opacity=".45"/>' +
+    "</g></g></svg>";
+
+  function renderCheer(sec, fresh) {
+    var slot = document.getElementById("cheer-" + sec.key);
+    var s = stats(sec, state);
+    var all = s.correct === s.total;
+    slot.innerHTML = all
+      ? '<div class="cheer' + (fresh ? " fresh" : "") + '" role="status">' + CAT_SVG +
+        '<p class="bubble">' + esc(cur.cheer) + "<small>" + s.total + " / " + s.total + " in " + esc(sec.name) + "</small></p></div>"
+      : "";
+    return all ? slot : null;
+  }
+
+  function sectionHTML(sec, idx) {
+    var h = '<section class="section" id="sec-' + sec.key + '" role="tabpanel" aria-labelledby="tab-' + sec.key + '">';
+    h += "<div><h2>" + esc(sec.name) + "</h2>" + (sec.use ? '<p class="use">' + esc(sec.use) + "</p>" : "") + "</div>";
+    h += '<div class="card" id="score-' + sec.key + '"></div>';
+    if (sec.rule.length) {
+      h += '<details class="rule"><summary>Show the rule</summary><div class="rule-rows">';
+      sec.rule.forEach(function (r) {
+        h += '<div class="rule-row">' + (r.form ? symHTML(r.form) : "<span></span>") + "<div>" + esc(r.text) +
+             (r.example ? "<em>" + esc(r.example) + "</em>" : "") + "</div></div>";
+      });
+      h += "</div></details>";
+    }
+    h += '<ol class="questions" id="list-' + sec.key + '"></ol>';
+    h += '<div class="cheer-slot" id="cheer-' + sec.key + '"></div>';
+    var next = cur.sections[idx + 1];
+    h += '<div class="next-row"><button type="button" class="btn primary" data-goto="' + (next ? next.key : "results") + '">Next: ' +
+         esc(next ? next.name : "Results") + " →</button></div>";
+    return h + "</section>";
+  }
+
+  /* ---------- rendering: results ---------- */
+  function summaryHTML(test, st) {
+    var forms = test.forms;
+    var h = '<table class="sum"><thead><tr><th scope="col">Section</th>';
+    forms.forEach(function (f) {
+      h += '<th scope="col" aria-label="' + FORMS[f].label + '">' + symHTML(f) + "</th>";
+    });
+    h += '<th scope="col">Total</th></tr></thead><tbody>';
+    var sum = { correct: 0, f: {} };
+    forms.forEach(function (f) { sum.f[f] = { c: 0, t: 0 }; });
+    test.sections.forEach(function (sec) {
+      var s = stats(sec, st);
+      h += '<tr><th scope="row">' + esc(sec.name) + "</th>";
+      forms.forEach(function (f) {
+        if (s.f[f]) { sum.f[f].c += s.f[f].c; sum.f[f].t += s.f[f].t; h += "<td>" + s.f[f].c + "/" + s.f[f].t + "</td>"; }
+        else h += "<td>–</td>";
+      });
+      sum.correct += s.correct;
+      h += "<td>" + s.correct + "/" + s.total + "</td></tr>";
+    });
+    h += '<tr class="all"><th scope="row">All</th>';
+    forms.forEach(function (f) { h += "<td>" + sum.f[f].c + "/" + sum.f[f].t + "</td>"; });
+    h += "<td>" + sum.correct + "/" + test.total + "</td></tr></tbody></table>";
+    return h;
+  }
+
+  function resultsSectionHTML() {
+    return '<section class="section" id="sec-results" role="tabpanel" aria-labelledby="tab-results">' +
+      "<div><h2>Results</h2>" +
+      '<p class="use">Nothing is sent automatically. Tap Send my result and choose where to send it. The person who gets the message pastes it below to see every answer.</p></div>' +
+
+      '<div class="card"><h3>My result</h3>' +
+      '<div id="my-summary"></div>' +
+      '<label class="field" for="my-name">Your name' +
+      '<input type="text" id="my-name" maxlength="40" autocomplete="given-name" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done"></label>' +
+      '<div class="actions"><button type="button" class="btn primary" data-send="1">Send my result</button></div>' +
+      '<p class="status" id="copy-status" role="status"></p>' +
+      '<div class="send-box" id="send-box" hidden>' +
+      '<div class="actions">' +
+      '<a class="btn" id="send-tg" href="https://t.me/" target="_blank" rel="noopener noreferrer">Telegram</a>' +
+      '<a class="btn" id="send-wa" href="https://wa.me/" target="_blank" rel="noopener noreferrer">WhatsApp</a>' +
+      '<button type="button" class="btn" data-copy="1">Copy text</button></div>' +
+      '<textarea id="my-code" readonly aria-label="Your result message"></textarea>' +
+      "</div>" +
+      "</div>" +
+
+      '<div class="card"><h3>See a friend\'s result</h3>' +
+      '<p class="note">Paste the message your friend sent you. It can be a result from any test on this site.</p>' +
+      '<textarea id="friend-in" aria-label="Result message from your friend" placeholder="Paste here" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></textarea>' +
+      '<div class="actions"><button type="button" class="btn primary" data-show-friend="1">Show result</button></div>' +
+      '<p class="status" id="friend-status" role="status"></p>' +
+      '<div id="friend-saved"></div>' +
+      "</div>" +
+
+      '<div id="friend-detail"></div>' +
+      "</section>";
+  }
+
+  function savedHTML() {
+    if (!friends.length) return "";
+    var h = '<p class="note">Saved on this device:</p><ul class="saved">';
+    friends.forEach(function (f, i) {
+      h += '<li><button type="button" class="btn open" data-open-friend="' + i + '">' +
+           "<span>" + esc(f.n) + "</span><small>" + esc(f.title || "") + " · " + esc(f.c) + "/" + esc(f.total) +
+           " · " + esc(dateText(f.d)) + "</small></button>" +
+           '<button type="button" class="btn del" data-del-friend="' + i + '" aria-label="Remove the result of ' + esc(f.n) + '">✕</button></li>';
+    });
+    return h + "</ul>";
+  }
+
+  function reviewItemHTML(item, st) {
+    var a = st[item.id];
+    var cls = a ? (a.ok ? "ok" : "no") : "none";
+    var h = '<li class="q ' + cls + '">' + headHTML(item);
+    if (item.t === "b") {
+      h += '<p class="task">' + esc(item.w) + "</p>";
+      if (a) h += '<p class="sentence"><span class="ans ' + cls + '">' + esc(a.v) + "</span></p>";
+    } else {
+      h += sentenceHTML(item.s, a ? '<span class="gap ' + cls + '">' + esc(a.v) + "</span>" : '<span class="gap"></span>');
+      if (a && item.s.indexOf("___") === -1) h += '<p class="sentence"><span class="ans ' + cls + '">' + esc(a.v) + "</span></p>";
+    }
+    if (a && a.ok) h += '<p class="verd ok">✓ Correct</p>';
+    else if (a) h += '<p class="verd no"><b>✗ Wrong.</b> Correct answer: <b>' + esc(rightAnswer(item)) + "</b></p>";
+    else h += '<p class="verd none"><b>No answer.</b> Correct answer: <b>' + esc(rightAnswer(item)) + "</b></p>";
+    return h + "</li>";
+  }
+
+  function reviewHTML(r) {
+    var t = totalOf(r.test, r.st);
+    var h = '<div class="card" id="friend-card"><h3>Result of ' + esc(r.n) + "</h3>" +
+            '<p class="note">' + esc(r.test.title) + ". " + (r.d ? "Sent " + esc(dateText(r.d)) + ". " : "") +
+            t.correct + " of " + t.total + " correct, " + t.answered + " answered.</p>" + summaryHTML(r.test, r.st) +
+            '<div class="actions"><button type="button" class="btn" data-only-wrong="1" aria-pressed="false">Show only mistakes</button>' +
+            '<button type="button" class="btn" data-close-friend="1">Close</button></div></div>';
+    r.test.sections.forEach(function (sec) {
+      var s = stats(sec, r.st);
+      h += '<h3 class="rv-title">' + esc(sec.name) + "<span>" + s.correct + " / " + s.total + " correct</span></h3>";
+      h += '<ol class="questions review">';
+      sec.items.forEach(function (item) { h += reviewItemHTML(item, r.st); });
+      h += "</ol>";
+    });
+    return h;
+  }
+
+  function renderResults() {
+    document.getElementById("my-summary").innerHTML = summaryHTML(cur, state);
+    document.getElementById("friend-saved").innerHTML = savedHTML();
+  }
+  function renderFriend() {
+    var box = document.getElementById("friend-detail");
+    box.classList.remove("only-wrong");
+    box.innerHTML = openFriend ? reviewHTML(openFriend) : "";
+  }
+  function setStatus(id, text, kind) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = text;
+    el.className = "status" + (kind ? " " + kind : "");
+  }
+
+  function renderTabs() {
+    var left = tabsEl.scrollLeft;
+    var h = "";
+    cur.sections.forEach(function (sec) {
+      var s = stats(sec, state);
+      h += '<button type="button" class="tab" role="tab" id="tab-' + sec.key + '" data-goto="' + sec.key + '"' +
+           ' aria-selected="' + (sec.key === active) + '" aria-controls="sec-' + sec.key + '">' +
+           '<span class="name">' + esc(sec.name) + "</span>" +
+           '<span class="count">' + s.answered + "/" + s.total + "</span></button>";
+    });
+    h += '<button type="button" class="tab" role="tab" id="tab-results" data-goto="results"' +
+         ' aria-selected="' + (active === "results") + '" aria-controls="sec-results">' +
+         '<span class="name">Results</span><span class="count">' + totalOf(cur, state).correct + "/" + cur.total + "</span></button>";
+    tabsEl.innerHTML = h;
+    tabsEl.scrollLeft = left;
+  }
+
+  function renderScore(sec) { document.getElementById("score-" + sec.key).innerHTML = scoreHTML(sec); }
+  function renderList(sec) {
+    var h = "";
+    sec.items.forEach(function (item) { h += questionHTML(item); });
+    document.getElementById("list-" + sec.key).innerHTML = h;
+  }
+  function afterAnswer(item) {
+    var sec = item.sec;
+    var old = document.getElementById(item.id);
+    var tmp = document.createElement("ol");
+    tmp.innerHTML = questionHTML(item);
+    old.parentNode.replaceChild(tmp.firstChild, old);
+    renderScore(sec);
+    renderTabs();
+    renderResults();
+    hideSendBox();
+    var cheer = renderCheer(sec, true);
+    if (cheer) {
+      setTimeout(function () {
+        var calm = false;
+        try { calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+        try { cheer.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }); }
+        catch (e) { cheer.scrollIntoView(); }
+      }, 350);
+    }
+  }
+
+  function show(key, scroll) {
+    var keys = cur.sections.map(function (s) { return s.key; }).concat(["results"]);
+    active = keys.indexOf(key) !== -1 ? key : keys[0];
+    keys.forEach(function (k) {
+      document.getElementById("sec-" + k).classList.toggle("active", k === active);
+    });
+    renderTabs();
+    var tab = document.getElementById("tab-" + active);
+    if (tab) tabsEl.scrollLeft = Math.max(0, tab.offsetLeft - (tabsEl.clientWidth - tab.offsetWidth) / 2);
+    if (scroll) { try { window.scrollTo(0, 0); } catch (e) {} }
+  }
+
+  function notice(text) {
+    noticeEl.textContent = text || "";
+    noticeEl.hidden = !text;
+  }
+  function setHash(id) {
+    try { if (location.hash.replace("#", "") !== id) location.hash = id; } catch (e) {}
+  }
+
+  /* ---------- opening a test, and the list of tests ---------- */
+  function openTest(test) {
+    cur = test;
+    state = load(progressKey(test.id), {});
+    if (!state || typeof state !== "object" || Array.isArray(state)) state = {};
+    openFriend = null;
+    store(LAST_KEY, test.id);
+    notice("");
+    titleEl.textContent = test.title;
+    introEl.textContent = test.intro;
+    introEl.hidden = !test.intro;
+    backEl.hidden = catalog.length < 2;
+    tabsEl.hidden = false;
+
+    var html = "";
+    test.sections.forEach(function (sec, i) { html += sectionHTML(sec, i); });
+    html += resultsSectionHTML();
+    sectionsEl.innerHTML = html;
+    test.sections.forEach(function (sec) { renderList(sec); renderScore(sec); renderCheer(sec, false); });
+    var savedName = load(NAME_KEY, "");
+    if (typeof savedName === "string") document.getElementById("my-name").value = savedName;
+    renderResults();
+    show("s0", true);
+    if (catalog.length > 1) setHash(test.id);
+  }
+  function openTestById(id) {
+    return loadTest(id).then(openTest, function (e) {
+      if (!cur) showHome();
+      notice("Could not open this test. " + e.message);
+    });
+  }
+
+  function showHome() {
+    cur = null;
+    state = {};
+    openFriend = null;
+    notice("");
+    titleEl.textContent = SITE_TITLE;
+    introEl.textContent = "Choose a test.";
+    introEl.hidden = false;
+    backEl.hidden = true;
+    tabsEl.hidden = true;
+    tabsEl.innerHTML = "";
+    var h = '<ul class="picks">';
+    catalog.forEach(function (c) {
+      var done = 0, saved = load(progressKey(c.id), {});
+      if (saved && typeof saved === "object") {
+        Object.keys(saved).forEach(function (k) { if (saved[k] && saved[k].ok) done++; });
+      }
+      h += '<li><button type="button" class="pick" data-open-test="' + esc(c.id) + '">' +
+           '<span class="pick-title">' + esc(c.title) + "</span>" +
+           (c.description ? '<span class="pick-desc">' + esc(c.description) + "</span>" : "") +
+           (done ? '<span class="pick-meta">' + done + " correct so far</span>" : "") +
+           "</button></li>";
+    });
+    sectionsEl.innerHTML = h + "</ul>";
+    setHash("");
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function answerTyped(qid) {
+    var item = cur.byId[qid];
+    var input = document.getElementById("in-" + qid);
+    if (!item || !input || state[qid]) return;
+    var raw = input.value.trim();
+    if (!raw) { input.focus(); return; }
+    var res = checkTyped(item, raw);
+    state[qid] = { v: raw, ok: res.ok };
+    if (res.apos) state[qid].apos = true;
+    save();
+    afterAnswer(item);
+  }
+
+  /* ---------- results actions ---------- */
+  function buildMessage() {
+    var nameEl = document.getElementById("my-name");
+    var name = nameEl.value.trim();
+    var t = totalOf(cur, state);
+    if (!t.answered) { setStatus("copy-status", "Answer some questions first.", "no"); return null; }
+    if (!name) { setStatus("copy-status", "Write your name first.", "no"); nameEl.focus(); return null; }
+    var parts = cur.sections.map(function (sec) {
+      var s = stats(sec, state);
+      return sec.name + " " + s.correct + "/" + s.total;
+    });
+    return cur.title + ", result of " + name + ": " + t.correct + "/" + t.total +
+           " (" + parts.join(", ") + ").\n" + makeCode(name);
+  }
+  function hideSendBox() {
+    var box = document.getElementById("send-box");
+    if (box && !box.hidden) { box.hidden = true; setStatus("copy-status", "", ""); }
+  }
+  function sendResult() {
+    var msg = buildMessage();
+    if (!msg) { document.getElementById("send-box").hidden = true; return; }
+    var page = (BASE_URL || location.href.split("#")[0]) + (catalog.length > 1 ? "#" + cur.id : "");
+    document.getElementById("my-code").value = msg;
+    document.getElementById("send-tg").href = "https://t.me/share/url?url=" + encodeURIComponent(page) +
+                                              "&text=" + encodeURIComponent(msg);
+    document.getElementById("send-wa").href = "https://wa.me/?text=" + encodeURIComponent(msg);
+    document.getElementById("send-box").hidden = false;
+    setStatus("copy-status", "Choose where to send it:", "");
+    /* The system share sheet, where the browser and the host page allow it. */
+    if (navigator.share) {
+      try {
+        navigator.share({ text: msg }).then(function () {
+          setStatus("copy-status", "✓ Sent.", "ok");
+        }, function () {});
+      } catch (e) {}
+    }
+  }
+  function copyText() {
+    var msg = document.getElementById("my-code").value;
+    var manual = "Copy did not work here. Press and hold the text below, choose Select All, then Copy.";
+    try {
+      navigator.clipboard.writeText(msg).then(function () {
+        setStatus("copy-status", "✓ Copied. Now paste it into a message and send it.", "ok");
+      }, function () { setStatus("copy-status", manual, "no"); });
+    } catch (e) { setStatus("copy-status", manual, "no"); }
+  }
+
+  function showFriend(r, remember) {
+    openFriend = r;
+    if (remember) {
+      friends = friends.filter(function (f) { return f.code !== r.code; });
+      var t = totalOf(r.test, r.st);
+      friends.unshift({ code: r.code, title: r.test.title, n: r.n, d: r.d, c: t.correct, total: t.total });
+      friends = friends.slice(0, 30);
+      store(FRIENDS_KEY, friends);
+      renderResults();
+    }
+    renderFriend();
+    var card = document.getElementById("friend-card");
+    if (card && card.scrollIntoView) card.scrollIntoView({ block: "start" });
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener("click", function (ev) {
+    var el = ev.target.closest("button");
+    if (!el) return;
+    var d = el.dataset;
+
+    if (d.home) { showHome(); return; }
+    if (d.openTest) { openTestById(d.openTest); return; }
+    if (!cur) return;
+
+    if (d.goto) { show(d.goto, d.goto !== active); return; }
+    if (d.o !== undefined && d.q) {
+      var item = cur.byId[d.q];
+      if (!item || state[item.id]) return;
+      var v = item.o[Number(d.o)];
+      state[item.id] = { v: v, ok: v === item.a };
+      save();
+      afterAnswer(item);
+      return;
+    }
+    if (d.check) { answerTyped(d.check); return; }
+    if (d.send) { sendResult(); return; }
+    if (d.copy) { copyText(); return; }
+
+    if (d.showFriend) {
+      var input = document.getElementById("friend-in");
+      if (!input.value.trim()) { setStatus("friend-status", "Paste the message first.", "no"); input.focus(); return; }
+      setStatus("friend-status", "", "");
+      resolveCode(input.value).then(function (r) {
+        input.value = "";
+        input.blur();
+        showFriend(r, true);
+      }, function (e) { setStatus("friend-status", e.message, "no"); });
+      return;
+    }
+    if (d.openFriend !== undefined) {
+      var f = friends[Number(d.openFriend)];
+      if (f) {
+        resolveCode(f.code).then(function (r) { setStatus("friend-status", "", ""); showFriend(r, false); },
+                                 function (e) { setStatus("friend-status", e.message, "no"); });
+      }
+      return;
+    }
+    if (d.delFriend !== undefined) {
+      var gone = friends.splice(Number(d.delFriend), 1)[0];
+      store(FRIENDS_KEY, friends);
+      if (gone && openFriend && openFriend.code === gone.code) { openFriend = null; renderFriend(); }
+      renderResults();
+      return;
+    }
+    if (d.onlyWrong) {
+      var box = document.getElementById("friend-detail");
+      var on = box.classList.toggle("only-wrong");
+      el.setAttribute("aria-pressed", String(on));
+      return;
+    }
+    if (d.closeFriend) { openFriend = null; renderFriend(); return; }
+
+    var sec = null;
+    if (d.retry) {
+      sec = secByKey(d.retry);
+      sec.items.forEach(function (it) { if (state[it.id] && !state[it.id].ok) delete state[it.id]; });
+    } else if (d.restart) {
+      sec = secByKey(d.restart);
+      sec.items.forEach(function (it) { delete state[it.id]; });
+    }
+    if (sec) {
+      save();
+      renderList(sec);
+      renderScore(sec);
+      renderTabs();
+      renderResults();
+      hideSendBox();
+      renderCheer(sec, false);
+      var first = null;
+      sec.items.some(function (it) { if (!state[it.id]) { first = it; return true; } return false; });
+      if (first) {
+        var node = document.getElementById(first.id);
+        if (node && node.scrollIntoView) node.scrollIntoView({ block: "center" });
+      }
+    }
+  });
+
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Enter" || !ev.target.matches) return;
+    if (ev.target.matches('input[type="text"][data-q]')) {
+      ev.preventDefault();
+      if (cur) answerTyped(ev.target.dataset.q);
+    } else if (ev.target.id === "my-name") {
+      ev.preventDefault();
+      ev.target.blur();
+    }
+  });
+
+  document.addEventListener("input", function (ev) {
+    if (ev.target.id === "my-name") { store(NAME_KEY, ev.target.value); hideSendBox(); }
+  });
+  document.addEventListener("focusin", function (ev) {
+    if (ev.target.id === "my-code") {
+      try { ev.target.setSelectionRange(0, ev.target.value.length); } catch (e) {}
+    }
+  });
+
+  window.addEventListener("hashchange", function () {
+    var id = location.hash.replace("#", "");
+    if (id && known(id) && (!cur || cur.id !== id)) openTestById(id);
+  });
+
+  /* ---------- start ---------- */
+  var builtin = builtinRaw();
+  loaded[BUILTIN_ID] = normalizeTest(builtin, BUILTIN_ID);
+  catalog = [{ id: BUILTIN_ID, title: builtin.title, description: builtin.description }];
+
+  /* For making new tests: the built-in test as an example of the file format. */
+  window.EnglishTests = { example: builtinRaw };
+
+  var started = false;
+  function start() {
+    if (started) { if (cur) backEl.hidden = catalog.length < 2; return; }
+    started = true;
+    var hashId = location.hash.replace("#", "");
+    if (hashId && known(hashId)) { openTestById(hashId); return; }
+    if (catalog.length === 1) { openTest(loaded[BUILTIN_ID]); return; }
+    var last = load(LAST_KEY, "");
+    if (typeof last === "string" && known(last)) { openTestById(last); return; }
+    showHome();
+  }
+  function addManifest(list) {
+    if (!Array.isArray(list)) return;
+    list.forEach(function (c) {
+      if (!c || typeof c.id !== "string" || known(c.id)) return;
+      if (!/^[A-Za-z0-9][A-Za-z0-9_-]{0,60}$/.test(c.id)) return;
+      catalog.push({ id: c.id, title: str(c.title) || c.id, description: str(c.description) });
+    });
+  }
+  var manifest;
+  try {
+    manifest = fetch("tests/index.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : []; });
+  } catch (e) { manifest = Promise.reject(e); }
+  manifest.then(addManifest, function () {}).then(start, start);
+  setTimeout(start, 2000);
+})();
+</script>
+</body>
+</html>
