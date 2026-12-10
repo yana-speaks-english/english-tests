@@ -9,7 +9,7 @@
 <title>English Tenses Test</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
   /* Layout: one 720px column, built phone-first. Sticky tabs, a score strip, then question cards. Light theme only. */
@@ -29,8 +29,8 @@
   --go-ink: #06290f;
   --off: #838c9c;       /* dark grey: options that were not chosen, after you answer */
   --quiet: #e4e8f0;     /* fill for answer options and secondary buttons */
-  --font-display: "Bricolage Grotesque", -apple-system, "Helvetica Neue", system-ui, sans-serif;
-  --font-body: "Atkinson Hyperlegible", -apple-system, "Helvetica Neue", system-ui, sans-serif;
+  --font-display: "Nunito", ui-rounded, -apple-system, "Helvetica Neue", system-ui, sans-serif;
+  --font-body: "Nunito Sans", -apple-system, "Helvetica Neue", system-ui, sans-serif;
   color-scheme: light;
 }
 
@@ -55,7 +55,7 @@ body {
 }
 header h1 {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 800;
   font-size: 30px;
   line-height: 1.1;
   margin: 0 0 6px;
@@ -81,7 +81,7 @@ header p { margin: 0; color: var(--muted); }
   gap: 2px;
 }
 .pick:active { background: var(--accent-soft); }
-.pick-title { font-family: var(--font-display); font-weight: 700; font-size: 19px; line-height: 1.2; }
+.pick-title { font-family: var(--font-display); font-weight: 800; font-size: 19px; line-height: 1.2; }
 .pick-desc { color: var(--muted); font-size: 15px; }
 .pick-meta { color: var(--good); font-size: 14px; font-weight: 700; margin-top: 4px; }
 
@@ -132,7 +132,7 @@ button {
 }
 .tab .name {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 800;
   font-size: clamp(11.5px, 3.25vw, 15px);
   line-height: 1.15;
 }
@@ -146,13 +146,13 @@ button {
 .section.active { display: flex; }
 .section h2 {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 800;
   font-size: 24px;
   margin: 0;
 }
 .section h3 {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 800;
   font-size: 19px;
   margin: 0;
 }
@@ -176,7 +176,7 @@ button {
 }
 .score-num {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 800;
   font-size: 22px;
   font-variant-numeric: tabular-nums;
 }
@@ -280,12 +280,12 @@ details.rule summary { cursor: pointer; font-weight: 700; padding: 11px 0; min-h
   min-height: 48px;
   text-align: left;
   font-size: 17px;
-  font-weight: 700;
+  font-weight: 800;
 }
 .opt:not([disabled]):active { background: var(--accent-soft); color: var(--accent); }
-.opt[disabled] { cursor: default; opacity: 1; background: var(--off); color: var(--surface); -webkit-text-fill-color: var(--surface); font-weight: 400; }
-.opt.ok { background: var(--good); color: var(--surface); font-weight: 700; }
-.opt.no { background: var(--bad); color: var(--surface); font-weight: 700; }
+.opt[disabled] { cursor: default; opacity: 1; background: var(--off); color: var(--surface); -webkit-text-fill-color: var(--surface); font-weight: 600; }
+.opt.ok { background: var(--good); color: var(--surface); font-weight: 800; }
+.opt.no { background: var(--bad); color: var(--surface); font-weight: 800; }
 .opt.ok::before { content: "\2713\00a0"; }
 .opt.no::before { content: "\2717\00a0"; }
 
@@ -345,7 +345,7 @@ label.field input { font-weight: 400; min-height: 44px; }
   border-radius: 16px;
   padding: 12px 16px;
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 800;
   font-size: 23px;
   line-height: 1.15;
 }
@@ -387,6 +387,10 @@ table.sum thead th { color: var(--muted); font-weight: 400; }
 table.sum tbody th { font-weight: 400; }
 table.sum tr.all th, table.sum tr.all td { font-weight: 700; border-bottom: 0; }
 table.sum .sym { margin: 0 auto; }
+table.sum.topics { margin-top: 14px; }
+table.sum.topics tbody tr:last-child th, table.sum.topics tbody tr:last-child td { border-bottom: 0; }
+table.sum.topics td, table.sum.topics thead th:last-child { text-align: right; }
+.q-topic { margin-left: auto; font-weight: 700; color: var(--ink); }
 .status { margin: 0; font-size: 15px; min-height: 1.4em; }
 .send-box { display: flex; flex-direction: column; gap: 10px; }
 a.btn { display: inline-flex; align-items: center; text-decoration: none; color: var(--ink); }
@@ -613,7 +617,9 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; color:
       description: str(raw.description),
       intro: str(raw.intro),
       cheer: str(raw.cheer) || "Well done!",
-      sections: [], byId: {}, total: 0, forms: []
+      topicLabel: str(raw.topicLabel) || "Topic",
+      sections: [], byId: {}, total: 0, forms: [],
+      topics: Array.isArray(raw.topics) ? raw.topics.map(String) : []   /* order of the score-by-topic table */
     };
     raw.sections.forEach(function (rs, si) {
       if (!rs || !Array.isArray(rs.questions) || !rs.questions.length) {
@@ -635,8 +641,10 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; color:
         var item = {
           id: "q" + si + "-" + qi, n: qi + 1, sec: sec,
           form: FORMS[rq.form] ? rq.form : "",
+          topic: str(rq.topic), topicUk: str(rq.topicUk),
           e: str(rq.explain), u: str(rq.explainUk)
         };
+        if (item.topic && test.topics.indexOf(item.topic) === -1) test.topics.push(item.topic);
         if (rq.type === "choice") {
           item.t = "c";
           item.s = str(rq.text);
@@ -853,9 +861,10 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; color:
     return null;
   }
   function symHTML(form) { return '<span class="sym" aria-hidden="true">' + FORMS[form].sym + "</span>"; }
-  function headHTML(item) {
+  function headHTML(item, withTopic) {
     return '<div class="q-head"><span class="q-num">' + item.n + " / " + item.sec.items.length + "</span>" +
-           (item.form ? '<span class="q-form">' + symHTML(item.form) + FORMS[item.form].label + "</span>" : "") + "</div>";
+           (item.form ? '<span class="q-form">' + symHTML(item.form) + FORMS[item.form].label + "</span>" : "") +
+           (withTopic && item.topic ? '<span class="q-topic">' + esc(item.topic) + "</span>" : "") + "</div>";
   }
   function sentenceHTML(text, gap) {
     var p = text.split("___");
@@ -908,10 +917,10 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; color:
       } else {
         h += '<strong class="mark">✗ Not quite.</strong> Correct answer: <strong>' + esc(rightAnswer(item)) + "</strong>";
       }
-      if (item.e) h += '<span class="why"><b>' + esc(item.sec.name) + ".</b> " + esc(item.e) + "</span>";
+      if (item.e) h += '<span class="why"><b>' + esc(item.topic || item.sec.name) + ".</b> " + esc(item.e) + "</span>";
       if (!st.ok && item.u) {
         h += '<details class="uk"><summary>Пояснення українською</summary>' +
-             '<span lang="uk"><b>' + esc(item.sec.nameUk || item.sec.name) + ".</b> " + esc(item.u) + "</span></details>";
+             '<span lang="uk"><b>' + esc(item.topicUk || item.topic || item.sec.nameUk || item.sec.name) + ".</b> " + esc(item.u) + "</span></details>";
       }
       h += "</div>";
     }
@@ -1036,6 +1045,21 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; color:
     h += '<tr class="all"><th scope="row">All</th>';
     forms.forEach(function (f) { h += "<td>" + sum.f[f].c + "/" + sum.f[f].t + "</td>"; });
     h += "<td>" + sum.correct + "/" + test.total + "</td></tr></tbody></table>";
+    if (test.topics.length) {
+      h += '<table class="sum topics"><thead><tr><th scope="col">' + esc(test.topicLabel) + '</th><th scope="col">Correct</th></tr></thead><tbody>';
+      test.topics.forEach(function (tp) {
+        var c = 0, t = 0;
+        test.sections.forEach(function (sec) {
+          sec.items.forEach(function (item) {
+            if (item.topic !== tp) return;
+            t++;
+            if (st[item.id] && st[item.id].ok) c++;
+          });
+        });
+        h += '<tr><th scope="row">' + esc(tp) + "</th><td>" + c + "/" + t + "</td></tr>";
+      });
+      h += "</tbody></table>";
+    }
     return h;
   }
 
@@ -1086,7 +1110,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; color:
   function reviewItemHTML(item, st) {
     var a = st[item.id];
     var cls = a ? (a.ok ? "ok" : "no") : "none";
-    var h = '<li class="q ' + cls + '">' + headHTML(item);
+    var h = '<li class="q ' + cls + '">' + headHTML(item, true);
     if (item.t === "b") {
       h += '<p class="task">' + esc(item.w) + "</p>";
       if (a) h += '<p class="sentence"><span class="ans ' + cls + '">' + esc(a.v) + "</span></p>";
