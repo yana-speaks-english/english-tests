@@ -1,0 +1,746 @@
+{
+ "title": "Mixed Tenses Test",
+ "description": "Three tenses mixed. You choose the tense yourself. 54 questions.",
+ "intro": "Present Simple, Present Continuous and Past Simple are mixed. Look for the signal words and choose the tense yourself. 54 questions in 3 parts.",
+ "cheer": "Well done, Yana!",
+ "topicLabel": "Tense",
+ "topics": [
+  "Present Simple",
+  "Present Continuous",
+  "Past Simple"
+ ],
+ "sections": [
+  {
+   "name": "Part 1",
+   "questions": [
+    {
+     "type": "choice",
+     "topic": "Present Continuous",
+     "topicUk": "Present Continuous (теперішній тривалий час)",
+     "text": "Look! The dog ___ in the garden.",
+     "options": [
+      "runs",
+      "ran",
+      "is running",
+      "run"
+     ],
+     "answer": "is running",
+     "explain": "Look! shows the action is happening now. The dog: is + verb-ing.",
+     "explainUk": "Look! (Дивись!) показує, що дія відбувається зараз. The dog: is + дієслово з -ing."
+    },
+    {
+     "type": "gap",
+     "topic": "Past Simple",
+     "topicUk": "Past Simple (минулий простий час)",
+     "text": "I ___ (not / watch) TV yesterday evening.",
+     "answers": [
+      "didn't watch",
+      "did not watch"
+     ],
+     "explain": "Yesterday evening = a finished time in the past: didn't + base verb.",
+     "explainUk": "Yesterday evening (учора ввечері) = завершений час у минулому: didn't + початкова форма дієслова."
+    },
+    {
+     "type": "choice",
+     "topic": "Present Simple",
+     "topicUk": "Present Simple (теперішній простий час)",
+     "text": "___ she go to the gym every week?",
+     "options": [
+      "Is",
+      "Does",
+      "Do",
+      "Was"
+     ],
+     "answer": "Does",
+     "explain": "Every week = a habit. She: Does + subject + verb?",
+     "explainUk": "Every week (щотижня) = звичка. She (вона): Does + підмет + дієслово?"
+    },
+    {
+     "type": "gap",
+     "topic": "Present Continuous",
+     "topicUk": "Present Continuous (теперішній тривалий час)",
+     "text": "They ___ (not / work) at the moment.",
+     "answers": [
+      "aren't working",
+      "are not working",
+      "'re not working"
+     ],
+     "explain": "At the moment = now. They: aren't + verb-ing.",
+     "explainUk": "At the moment (у цей момент) = зараз. They (вони): aren't + дієслово з -ing."
+    },
+    {
+     "type": "choice",
+     "topic": "Past Simple",
+     "topicUk": "Past Simple (минулий простий час)",
+     "text": "We ___ a great film last night.",
+     "options": [
+      "saw",
+      "see",
+      "are seeing",
+      "sees"
+     ],
+     "answer": "saw",
+     "explain": "Last night = finished past. See is irregular: see → saw.",
+     "explainUk": "Last night (учора ввечері) = завершене минуле. See — неправильне дієслово: see → saw."
+    },
+    {
+     "type": "gap",
+     "topic": "Present Simple",
+     "topicUk": "Present Simple (теперішній простий час)",
+     "text": "My dad has a car. He ___ (drive) to work every day.",
+     "answers": [
+      "drives"
+     ],
+     "explain": "Every day = a habit. He: verb + -s.",
+     "explainUk": "Every day (щодня) = звичка. He (він): дієслово + -s."
+    },
+    {
+     "type": "build",
+     "topic": "Present Continuous",
+     "topicUk": "Present Continuous (теперішній тривалий час)",
+     "words": "what / you / cook / now",
+     "answers": [
+      "What are you cooking now?"
+     ],
+     "explain": "Now = the action is happening at this moment: question word + are + you + verb-ing.",
+     "explainUk": "Now (зараз) = дія відбувається в цей момент: питальне слово + are + you + дієслово з -ing."
+    },
+    {
+     "type": "choice",
+     "topic": "Past Simple",
+     "topicUk": "Past Simple (минулий простий час)",
+     "text": "Where ___ you go last weekend?",
+     "options": [
+      "do",
+      "are",
+      "were",
+      "did"
+     ],
+     "answer": "did",
+     "explain": "Last weekend = finished past: question word + did + subject + base verb.",
+     "explainUk": "Last weekend (минулих вихідних) = завершене минуле: питальне слово + did + підмет + початкова форма дієслова."
+    },
+    {
+     "type": "choice",
+     "topic": "Present Simple",
+     "topicUk": "Present Simple (теперішній простий час)",
+     "text": "My sister is a vegetarian. She ___ meat.",
+     "options": [
+      "isn't eating",
+      "doesn't eat",
+      "didn't eat",
+      "don't eat"
+     ],
+     "answer": "doesn't eat",
+     "explain": "A fact about her life, always true. She: doesn't + verb.",
+     "explainUk": "Це факт про її життя, який завжди правдивий. She (вона): doesn't + дієслово."
+    },
+    {
+     "type": "choice",
+     "topic": "Past Simple",
+     "topicUk": "Past Simple (минулий простий час)",
+     "text": "He ___ at school yesterday. He was ill.",
+     "options": [
+      "isn't",
+      "didn't be",
+      "weren't",
+      "wasn't"
+     ],
+     "answer": "wasn't",
+     "explain": "Yesterday = finished past. Be does not use didn't. He: wasn't.",
+     "explainUk": "Yesterday (учора) = завершене минуле. Дієслово be не вживається з didn't. He (він): wasn't."
+    },
+    {
+     "type": "gap",
+     "topic": "Present Continuous",
+     "topicUk": "Present Continuous (теперішній тривалий час)",
+     "text": "Be quiet! I ___ (talk) on the phone.",
+     "answers": [
+      "am talking",
+      "'m talking"
+     ],
+     "explain": "Be quiet! shows the action is happening now. I: am + verb-ing.",
+     "explainUk": "Be quiet! (Тихо!) показує, що дія відбувається зараз. I (я): am + дієслово з -ing."
+    },
+    {
+     "type": "build",
+     "topic": "Present Simple",
+     "topicUk": "Present Simple (теперішній простий час)",
+     "words": "what time / you / usually / get up",
+     "answers": [
+      "What time do you usually get up?"
+     ],
+     "explain": "Usually = a habit: question word + do + you + verb.",
+     "explainUk": "Usually (зазвичай) = звичка: питальне слово + do + you + дієслово."
+    },
+    {
+     "type": "gap",
+     "topic": "Past Simple",
+     "topicUk": "Past Simple (минулий простий час)",
+     "text": "She ___ (buy) a new dress two days ago.",
+     "answers": [
+      "bought"
+     ],
+     "explain": "Two days ago = finished past. Buy is irregular: buy → bought.",
+     "explainUk": "Two days ago (два дні тому) = завершене минуле. Buy — неправильне дієслово: buy → bought."
+    },
+    {
+     "type": "choice",
+     "topic": "Present Continuous",
+     "topicUk": "Present Continuous (теперішній тривалий час)",
+     "text": "Mum is in the kitchen, but she ___ now.",
+     "options": [
+      "doesn't cook",
+      "didn't cook",
+      "not cooking",
+      "isn't cooking"
+     ],
+     "answer": "isn't cooking",
+     "explain": "Now = at this moment. She: isn't + verb-ing.",
+     "explainUk": "Now (зараз) = у цей момент. She (вона): isn't + дієслово з -ing."
+    },
+    {
+     "type": "choice",
+     "topic": "Present Simple",
+     "topicUk": "Present Simple (теперішній простий час)",
+     "text": "Water ___ at 100 degrees.",
+     "options": [
+      "boils",
+      "is boiling",
+      "boiled",
+      "boil"
+     ],
+     "answer": "boils",
+     "explain": "A fact that is always true. Water = it, so add -s.",
+     "explainUk": "Це факт, який завжди правдивий. Water = it, тому додаємо -s."
+    },
+    {
+     "type": "build",
+     "topic": "Past Simple",
+     "topicUk": "Past Simple (минулий простий час)",
+     "words": "you / see / Anna / yesterday",
+     "answers": [
+      "Did you see Anna yesterday?"
+     ],
+     "explain": "Yesterday = finished past: Did + subject + base verb?",
+     "explainUk": "Yesterday (учора) = завершене минуле: Did + підмет + початкова форма дієслова?"
+    },
+    {
+     "type": "choice",
+     "topic": "Present Continuous",
+     "topicUk": "Present Continuous (теперішній тривалий час)",
+     "text": "Listen! ___ the baby crying?",
+     "options": [
+      "Does",
+      "Did",
+      "Is",
+      "Are"
+     ],
+     "answer": "Is",
+     "explain": "Listen! shows the action is happening now. The baby: Is + subject + verb-ing?",
+     "explainUk": "Listen! (Слухай!) показує, що дія відбувається зараз. The baby: Is + підмет + дієслово з -ing?"
+    },
+    {
+     "type": "gap",
+     "topic": "Present Simple",
+     "topicUk": "Present Simple (теперішній простий час)",
+     "text": "We ___ (not / go) to school on Sundays. Sunday is our free day.",
+     "answers": [
+      "don't go",
+      "do not go"
+     ],
+     "explain": "On Sundays = every Sunday, a routine. We: don't + verb.",
+     "explainUk": "On Sundays (щонеділі) = звичний розпорядок. We (ми): don't + дієслово."
+    }
+   ]
+  },
+  {
+   "name": "Part 2",
+   "questions": [
+    {
+     "type": "choice",
+     "topic": "Past Simple",
+     "topicUk": "Past Simple (минулий простий час)",
+     "text": "Yesterday I ___ my grandmother.",
+     "options": [
+      "visit",
+      "visited",
+      "am visiting",
+      "visits"
+     ],
+     "answer": "visited",
+     "explain": "Yesterday = finished past. Regular verb: add -ed.",
+     "explainUk": "Yesterday (учора) = завершене минуле. Правильне дієслово: додаємо -ed."
+    },
+    {
+     "type": "gap",
+     "topic": "Present Simple",
+     "topicUk": "Present Simple (теперішній простий час)",
+     "text": "Tom is always at home in the evening. He ___ (not / go out) on weekdays.",
+     "answers": [
+      "doesn't go out",
+      "does not go out"
+     ],
+     "explain": "On weekdays = a routine. He: doesn't + verb without -s.",
+     "explainUk": "On weekdays (у будні) = звичний розпорядок. He (він): doesn't + дієслово без -s."
+    },
+    {
+     "type": "choice",
+     "topic": "Present Continuous",
+     "topicUk": "Present Continuous (теперішній тривалий час)",
+     "text": "Kate is very quiet. ___ she sleeping now?",
+     "options": [
+      "Does",
+      "Did",
+      "Are",
+      "Is"
+     ],
+     "answer": "Is",
+     "explain": "Now = at this moment. She: Is + subject + verb-ing?",
+     "explainUk": "Now (зараз) = у цей момент. She (вона): Is + підмет + дієслово з -ing?"
+    },
+    {
+     "type": "gap",
+     "topic": "Past Simple",
+     "topicUk": "Past Simple (минулий простий час)",
+     "text": "They ___ (not / win) the match last Sunday.",
+     "answers": [
+      "didn't win",
+      "did not win"
+     ],
+     "explain": "Last Sunday = finished past: didn't + base verb.",
+     "explainUk": "Last Sunday (минулої неділі) = завершене минуле: didn't + початкова форма дієслова."
+    },
+    {
+     "type": "choice",
+     "topic": "Present Simple",
+     "topicUk": "Present Simple (теперішній простий час)",
+     "text": "My brother loves football. He ___ every Saturday.",
+     "options": [
+      "plays",
+      "is playing",
+      "play",
+      "playing"
+     ],
+     "answer": "plays",
+     "explain": "Every Saturday = a habit. He: verb + -s.",
+     "explainUk": "Every Saturday (щосуботи) = звичка. He (він): дієслово + -s."
+    },
+    {
+     "type": "gap",
+     "topic": "Present Continuous",
+     "topicUk": "Present Continuous (теперішній тривалий час)",
+     "text": "Look! It ___ (snow).",
+     "answers": [
+      "is snowing",
+      "'s snowing"
+     ],
+     "explain": "Look! shows the action is happening now. It: is + verb-ing.",
+     "explainUk": "Look! (Дивись!) показує, що дія відбувається зараз. It: is + дієслово з -ing."
+    },
+    {
+     "type": "choice",
+     "topic": "Past Simple",
+     "topicUk": "Past Simple (минулий простий час)",
+     "text": "___ you at the party last night?",
+     "options": [
+      "Did",
+      "Was",
+      "Were",
+      "Are"
+     ],
+     "answer": "Were",
+     "explain": "Last night = finished past. Be makes questions without did. You: Were you ...?",
+     "explainUk": "Last night (учора ввечері) = завершене минуле. Дієслово be утворює питання без did. You (ти / ви): Were you ...?"
+    },
+    {
+     "type": "build",
+     "topic": "Present Simple",
+     "topicUk": "Present Simple (теперішній простий час)",
+     "words": "what time / the shop / open / every day",
+     "answers": [
+      "What time does the shop open every day?"
+     ],
+     "explain": "Every day = a routine. The shop = it: question word + does + subject + verb.",
+     "explainUk": "Every day (щодня) = звичний розпорядок. The shop = it: питальне слово + does + підмет + дієслово."
+    },
+    {
+     "type": "choice",
+     "topic": "Present Continuous",
+     "topicUk": "Present Continuous (теперішній тривалий час)",
+     "text": "We can go for a walk. It ___ now.",
+     "options": [
+      "isn't raining",
+      "doesn't rain",
+      "didn't rain",
+      "not raining"
+     ],
+     "answer": "isn't raining",
+     "explain": "Now = at this moment. It: isn't + verb-ing.",
+     "explainUk": "Now (зараз) = у цей момент. It: isn't + дієслово з -ing."
+    },
+    {
+     "type": "gap",
+     "topic": "Past Simple",
+     "topicUk": "Past Simple (минулий простий час)",
+     "text": "He ___ (go) to London in 2020.",
+     "answers": [
+      "went"
+     ],
+     "explain": "In 2020 = finished past. Go is irregular: go → went.",
+     "explainUk": "In 2020 (у 2020 році) = завершене минуле. Go — неправильне дієслово: go → went."
+    },
+    {
+     "type": "choice",
+     "topic": "Present Simple",
+     "topicUk": "Present Simple (теперішній простий час)",
+     "text": "I ___ coffee. I always drink tea.",
+     "options": [
+      "am not liking",
+      "don't like",
+      "doesn't like",
+      "not like"
+     ],
+     "answer": "don't like",
+     "explain": "A fact about me, always true. I: don't + verb.",
+     "explainUk": "Це факт про мене, який завжди правдивий. I (я): don't + дієслово."
+    },
+    {
+     "type": "build",
+     "topic": "Present Continuous",
+     "topicUk": "Present Continuous (теперішній тривалий час)",
+     "words": "why / you / laugh / now",
+     "answers": [
+      "Why are you laughing now?"
+     ],
+     "explain": "Now = at this moment: question word + are + you + verb-ing.",
+     "explainUk": "Now (зараз) = у цей момент: питальне слово + are + you + дієслово з -ing."
+    },
+    {
+     "type": "choice",
+     "topic": "Past Simple",
+     "topicUk": "Past Simple (минулий простий час)",
+     "text": "I ___ my homework yesterday. I was too tired.",
+     "options": [
+      "don't do",
+      "didn't did",
+      "am not doing",
+      "didn't do"
+     ],
+     "answer": "didn't do",
+     "explain": "Yesterday = finished past: didn't + base verb. Didn't do, not didn't did.",
+     "explainUk": "Yesterday (учора) = завершене минуле: didn't + початкова форма дієслова. Didn't do, а не didn't did."
+    },
+    {
+     "type": "choice",
+     "topic": "Present Continuous",
+     "topicUk": "Present Continuous (теперішній тривалий час)",
+     "text": "Please wait. I ___ dinner at the moment.",
+     "options": [
+      "have",
+      "had",
+      "am having",
+      "has"
+     ],
+     "answer": "am having",
+     "explain": "At the moment = now. I: am + verb-ing. Drop the final -e: have → having.",
+     "explainUk": "At the moment (у цей момент) = зараз. I (я): am + дієслово з -ing. Кінцева -e зникає: have → having."
+    },
+    {
+     "type": "build",
+     "topic": "Past Simple",
+     "topicUk": "Past Simple (минулий простий час)",
+     "words": "when / he / arrive / yesterday",
+     "answers": [
+      "When did he arrive yesterday?"
+     ],
+     "explain": "Yesterday = finished past: question word + did + subject + base verb.",
+     "explainUk": "Yesterday (учора) = завершене минуле: питальне слово + did + підмет + початкова форма дієслова."
+    },
+    {
+     "type": "gap",
+     "topic": "Present Simple",
+     "topicUk": "Present Simple (теперішній простий час)",
+     "text": "My cat is very lazy. It usually ___ (sleep) on the sofa.",
+     "answers": [
+      "sleeps"
+     ],
+     "explain": "Usually = a habit. It: verb + -s.",
+     "explainUk": "Usually (зазвичай) = звичка. It: дієслово + -s."
+    },
+    {
+     "type": "gap",
+     "topic": "Present Continuous",
+     "topicUk": "Present Continuous (теперішній тривалий час)",
+     "text": "You can take the computer. I ___ (not / use) it right now.",
+     "answers": [
+      "am not using",
+      "'m not using"
+     ],
+     "explain": "Right now = at this moment. I: am not + verb-ing. Drop the final -e: use → using.",
+     "explainUk": "Right now (прямо зараз) = у цей момент. I (я): am not + дієслово з -ing. Кінцева -e зникає: use → using."
+    },
+    {
+     "type": "choice",
+     "topic": "Present Simple",
+     "topicUk": "Present Simple (теперішній простий час)",
+     "text": "___ your friends often visit you?",
+     "options": [
+      "Does",
+      "Are",
+      "Do",
+      "Were"
+     ],
+     "answer": "Do",
+     "explain": "Often = a habit. Your friends = they: Do + subject + verb?",
+     "explainUk": "Often (часто) = звичка. Your friends = they (вони): Do + підмет + дієслово?"
+    }
+   ]
+  },
+  {
+   "name": "Part 3",
+   "questions": [
+    {
+     "type": "choice",
+     "topic": "Present Simple",
+     "topicUk": "Present Simple (теперішній простий час)",
+     "text": "The bank ___ at nine o'clock every morning.",
+     "options": [
+      "is opening",
+      "open",
+      "opens",
+      "opening"
+     ],
+     "answer": "opens",
+     "explain": "Every morning = a routine. The bank = it, so add -s.",
+     "explainUk": "Every morning (щоранку) = звичний розпорядок. The bank = it, тому додаємо -s."
+    },
+    {
+     "type": "gap",
+     "topic": "Present Continuous",
+     "topicUk": "Present Continuous (теперішній тривалий час)",
+     "text": "Look at Tom! He ___ (not / wear) a coat.",
+     "answers": [
+      "isn't wearing",
+      "is not wearing",
+      "'s not wearing"
+     ],
+     "explain": "Look at Tom! shows we are talking about this moment. He: isn't + verb-ing.",
+     "explainUk": "Look at Tom! (Подивись на Тома!) показує, що йдеться про цей момент. He (він): isn't + дієслово з -ing."
+    },
+    {
+     "type": "choice",
+     "topic": "Past Simple",
+     "topicUk": "Past Simple (минулий простий час)",
+     "text": "What ___ she say yesterday?",
+     "options": [
+      "does",
+      "is",
+      "was",
+      "did"
+     ],
+     "answer": "did",
+     "explain": "Yesterday = finished past: question word + did + subject + base verb.",
+     "explainUk": "Yesterday (учора) = завершене минуле: питальне слово + did + підмет + початкова форма дієслова."
+    },
+    {
+     "type": "gap",
+     "topic": "Present Simple",
+     "topicUk": "Present Simple (теперішній простий час)",
+     "text": "My parents live in a village. They ___ (not / have) a car.",
+     "answers": [
+      "don't have",
+      "do not have"
+     ],
+     "explain": "A fact about their life now. They: don't + verb.",
+     "explainUk": "Це факт про їхнє життя зараз. They (вони): don't + дієслово."
+    },
+    {
+     "type": "choice",
+     "topic": "Present Continuous",
+     "topicUk": "Present Continuous (теперішній тривалий час)",
+     "text": "The children are in the garden. They ___ football now.",
+     "options": [
+      "play",
+      "plays",
+      "are playing",
+      "played"
+     ],
+     "answer": "are playing",
+     "explain": "Now = at this moment. They: are + verb-ing.",
+     "explainUk": "Now (зараз) = у цей момент. They (вони): are + дієслово з -ing."
+    },
+    {
+     "type": "gap",
+     "topic": "Past Simple",
+     "topicUk": "Past Simple (минулий простий час)",
+     "text": "She ___ (not / be) at work last Monday.",
+     "answers": [
+      "wasn't",
+      "was not"
+     ],
+     "explain": "Last Monday = finished past. Be does not use didn't. She: wasn't.",
+     "explainUk": "Last Monday (минулого понеділка) = завершене минуле. Дієслово be не вживається з didn't. She (вона): wasn't."
+    },
+    {
+     "type": "build",
+     "topic": "Present Continuous",
+     "topicUk": "Present Continuous (теперішній тривалий час)",
+     "words": "what / he / do / at the moment",
+     "answers": [
+      "What is he doing at the moment?",
+      "What's he doing at the moment?"
+     ],
+     "explain": "At the moment = now. He: question word + is + subject + verb-ing.",
+     "explainUk": "At the moment (у цей момент) = зараз. He (він): питальне слово + is + підмет + дієслово з -ing."
+    },
+    {
+     "type": "choice",
+     "topic": "Past Simple",
+     "topicUk": "Past Simple (минулий простий час)",
+     "text": "They ___ in Paris last year.",
+     "options": [
+      "are",
+      "was",
+      "did",
+      "were"
+     ],
+     "answer": "were",
+     "explain": "Last year = finished past. Be in the past: they were.",
+     "explainUk": "Last year (минулого року) = завершене минуле. Be у минулому часі: they were."
+    },
+    {
+     "type": "choice",
+     "topic": "Present Simple",
+     "topicUk": "Present Simple (теперішній простий час)",
+     "text": "How often ___ he visit his parents?",
+     "options": [
+      "is",
+      "does",
+      "do",
+      "was"
+     ],
+     "answer": "does",
+     "explain": "How often asks about a habit. He: question word + does + subject + verb.",
+     "explainUk": "How often (як часто) запитує про звичку. He (він): питальне слово + does + підмет + дієслово."
+    },
+    {
+     "type": "gap",
+     "topic": "Past Simple",
+     "topicUk": "Past Simple (минулий простий час)",
+     "text": "I ___ (meet) my best friend ten years ago.",
+     "answers": [
+      "met"
+     ],
+     "explain": "Ten years ago = finished past. Meet is irregular: meet → met.",
+     "explainUk": "Ten years ago (десять років тому) = завершене минуле. Meet — неправильне дієслово: meet → met."
+    },
+    {
+     "type": "choice",
+     "topic": "Present Continuous",
+     "topicUk": "Present Continuous (теперішній тривалий час)",
+     "text": "The TV is off. We ___ it now.",
+     "options": [
+      "don't watch",
+      "aren't watching",
+      "didn't watch",
+      "not watching"
+     ],
+     "answer": "aren't watching",
+     "explain": "Now = at this moment. We: aren't + verb-ing.",
+     "explainUk": "Now (зараз) = у цей момент. We (ми): aren't + дієслово з -ing."
+    },
+    {
+     "type": "choice",
+     "topic": "Present Simple",
+     "topicUk": "Present Simple (теперішній простий час)",
+     "text": "Friday is his free day. He ___ on Fridays.",
+     "options": [
+      "isn't working",
+      "don't work",
+      "doesn't work",
+      "wasn't work"
+     ],
+     "answer": "doesn't work",
+     "explain": "On Fridays = every Friday, a routine. He: doesn't + verb.",
+     "explainUk": "On Fridays (щоп'ятниці) = звичний розпорядок. He (він): doesn't + дієслово."
+    },
+    {
+     "type": "build",
+     "topic": "Past Simple",
+     "topicUk": "Past Simple (минулий простий час)",
+     "words": "she / pass / the exam / last week",
+     "answers": [
+      "Did she pass the exam last week?"
+     ],
+     "explain": "Last week = finished past: Did + subject + base verb?",
+     "explainUk": "Last week (минулого тижня) = завершене минуле: Did + підмет + початкова форма дієслова?"
+    },
+    {
+     "type": "gap",
+     "topic": "Present Continuous",
+     "topicUk": "Present Continuous (теперішній тривалий час)",
+     "text": "Hurry up! The bus ___ (come).",
+     "answers": [
+      "is coming",
+      "'s coming"
+     ],
+     "explain": "Hurry up! shows the action is happening now. The bus: is + verb-ing. Drop the final -e: come → coming.",
+     "explainUk": "Hurry up! (Поспішай!) показує, що дія відбувається зараз. The bus: is + дієслово з -ing. Кінцева -e зникає: come → coming."
+    },
+    {
+     "type": "gap",
+     "topic": "Present Simple",
+     "topicUk": "Present Simple (теперішній простий час)",
+     "text": "She is a doctor. She ___ (work) in a hospital.",
+     "answers": [
+      "works"
+     ],
+     "explain": "A fact about her job. She: verb + -s.",
+     "explainUk": "Це факт про її роботу. She (вона): дієслово + -s."
+    },
+    {
+     "type": "choice",
+     "topic": "Past Simple",
+     "topicUk": "Past Simple (минулий простий час)",
+     "text": "We ___ to the cinema last Friday. We stayed at home.",
+     "options": [
+      "didn't go",
+      "don't go",
+      "didn't went",
+      "aren't going"
+     ],
+     "answer": "didn't go",
+     "explain": "Last Friday = finished past: didn't + base verb. Didn't go, not didn't went.",
+     "explainUk": "Last Friday (минулої п'ятниці) = завершене минуле: didn't + початкова форма дієслова. Didn't go, а не didn't went."
+    },
+    {
+     "type": "choice",
+     "topic": "Present Continuous",
+     "topicUk": "Present Continuous (теперішній тривалий час)",
+     "text": "___ they waiting for us right now?",
+     "options": [
+      "Do",
+      "Did",
+      "Is",
+      "Are"
+     ],
+     "answer": "Are",
+     "explain": "Right now = at this moment. They: Are + subject + verb-ing?",
+     "explainUk": "Right now (прямо зараз) = у цей момент. They (вони): Are + підмет + дієслово з -ing?"
+    },
+    {
+     "type": "build",
+     "topic": "Present Simple",
+     "topicUk": "Present Simple (теперішній простий час)",
+     "words": "you / always / walk / to school",
+     "answers": [
+      "Do you always walk to school?"
+     ],
+     "explain": "Always = a habit. You: Do + subject + verb?",
+     "explainUk": "Always (завжди) = звичка. You (ти / ви): Do + підмет + дієслово?"
+    }
+   ]
+  }
+ ]
+}
