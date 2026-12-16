@@ -24,6 +24,9 @@
   --good-soft: #e0f3e8;
   --bad: #b3321f;
   --bad-soft: #fbe6e1;
+  --warn: #8a5a00;      /* almost correct: right form, spelling slip */
+  --warn-soft: #fff2c2;
+  --warn-line: #e0a800;
   --go: #2fd65f;        /* bright green: the buttons that move you on (Next, Copy, Show) */
   --go-press: #22b94c;
   --go-ink: #06290f;
@@ -326,6 +329,18 @@ label.field input { font-weight: 400; min-height: 44px; }
 .uk span { display: block; padding-bottom: 2px; }
 
 .next-row { display: flex; justify-content: flex-end; }
+
+/* Almost correct */
+.q.almost { border-left-color: var(--warn-line); }
+input.almost { border-color: var(--warn-line); background: var(--warn-soft); }
+.fb.almost { background: var(--warn-soft); }
+.fb.almost strong.mark { color: var(--warn); }
+.gap.almost { color: var(--warn); border-color: var(--warn-line); }
+.ans.almost { color: var(--warn); }
+.review .verd.almost b:first-child { color: var(--warn); }
+.almost-note { margin: 0; font-size: 15px; font-weight: 700; color: var(--warn); }
+table.sum + .almost-note { margin-top: 10px; }
+.uk .uk-first { margin-bottom: 3px; }
 
 /* The cat that appears when a whole section is correct */
 .cheer-slot:empty { display: none; }
@@ -728,13 +743,86 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; color:
       .trim();
   }
   function noApos(s) { return s.replace(/'/g, ""); }
+  /* ---------- "almost": the right form with one word misspelled ----------
+     A typed answer is "almost" (yellow) when it has the same words in the same order as an accepted
+     answer and exactly one word is misspelled a little. It stays wrong (red) when the difference is
+     grammar: another helper verb or pronoun, a missing or different ending (-s, -ed, -ing), or another
+     real verb form (came for come). */
+  var HELPERS = ("am is are was were be been do does did dont doesnt didnt not isnt arent wasnt werent m s re " +
+                 "will wont ll " +
+                 "i you he she it we they").split(" ");
+  var VERB_FORMS = ("have has had go goes went gone come came see saw seen get got give gave given take took taken " +
+    "make made know knew known think thought tell told say said find found leave left feel felt put bring brought " +
+    "begin began begun keep kept hold held write wrote written stand stood hear heard let mean meant set meet met " +
+    "run ran pay paid sit sat speak spoke spoken read grow grew grown lose lost fall fell fallen send sent build built " +
+    "understand understood draw drew drawn break broke broken spend spent cut rise rose risen drive drove driven " +
+    "buy bought wear wore worn choose chose chosen eat ate eaten drink drank drunk sleep slept swim swam swum " +
+    "sing sang sung win won teach taught catch caught fly flew flown forget forgot forgotten ride rode ridden " +
+    "sell sold wake woke woken throw threw thrown ring rang rung lie lay lain fight fought hide hid hidden hit hurt " +
+    "cost shut steal stole stolen feed fed blow blew blown become became shake shook bite bit bitten hang hung " +
+    "dig dug stick stuck sweep swept lend lent shine shone shoot shot light lit lead led want wants wanted").split(" ");
+  function inList(list, w) { return list.indexOf(w) !== -1; }
+
+  /* Edit distance where swapping two neighbouring letters counts as one mistake. */
+  function distance(a, b) {
+    var prev2 = null, prev = [], cur, i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur = [i];
+      for (j = 1; j <= b.length; j++) {
+        var cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+        if (prev2 && i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1)) {
+          cur[j] = Math.min(cur[j], prev2[j - 2] + 1);
+        }
+      }
+      prev2 = prev;
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  function ending(w) {
+    if (/ing$/.test(w)) return "ing";
+    if (/ed$/.test(w)) return "ed";
+    if (/s$/.test(w)) return "s";
+    return "";
+  }
+  /* Is `typed` a small misspelling of the word `right`? Both are lower case without apostrophes. */
+  function misspelled(typed, right) {
+    var allowed = right.length <= 3 ? 0 : right.length <= 5 ? 1 : 2;
+    if (!allowed) return false;                                   /* short words must be exact */
+    if (inList(HELPERS, typed) || inList(VERB_FORMS, typed)) return false;   /* a different real form */
+    /* a missing or extra ending is grammar, not spelling: pass for passes, played for play */
+    if (["s", "es", "d", "ed", "ing"].some(function (x) { return typed + x === right || right + x === typed; })) return false;
+    var d = distance(typed, right);
+    if (d > allowed) return false;
+    if (inList(HELPERS, right)) {
+      /* a helper verb counts only when the typing is clearly nearer to it than to any other helper */
+      return d === 1 && !HELPERS.some(function (h) { return h !== right && distance(typed, h) <= d; });
+    }
+    return ending(typed) === ending(right);
+  }
+  /* Both arguments are normalized sentences without apostrophes. */
+  function isAlmost(typed, right) {
+    var t = typed.split(" "), r = right.split(" ");
+    if (t.length !== r.length) return false;
+    var bad = -1;
+    for (var k = 0; k < r.length; k++) {
+      if (t[k] === r[k]) continue;
+      if (bad !== -1) return false;                               /* more than one word differs */
+      bad = k;
+    }
+    return bad !== -1 && misspelled(t[bad], r[bad]);
+  }
+
   function checkTyped(item, raw) {
     var v = norm(raw);
     var exact = item.a.some(function (a) { return norm(a) === v; });
     if (exact) return { ok: true };
     var close = item.a.some(function (a) { return noApos(norm(a)) === noApos(v); });
     if (close) return { ok: true, apos: true };
-    return { ok: false };
+    var almost = item.a.some(function (a) { return isAlmost(noApos(v), noApos(norm(a))); });
+    return almost ? { ok: false, almost: true } : { ok: false };
   }
   function rightAnswer(item) {
     return item.t === "c" ? item.a : item.a.slice(0, 2).join("  or  ");
@@ -746,7 +834,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; color:
   }
 
   function stats(sec, st) {
-    var s = { answered: 0, correct: 0, total: sec.items.length, f: {} };
+    var s = { answered: 0, correct: 0, almost: 0, total: sec.items.length, f: {} };
     sec.forms.forEach(function (k) { s.f[k] = { c: 0, t: 0 }; });
     sec.items.forEach(function (item) {
       if (item.form) s.f[item.form].t++;
@@ -754,15 +842,17 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; color:
       if (!a) return;
       s.answered++;
       if (a.ok) { s.correct++; if (item.form) s.f[item.form].c++; }
+      else if (a.almost) s.almost++;
     });
     return s;
   }
   function totalOf(test, st) {
-    var t = { answered: 0, correct: 0, total: test.total };
+    var t = { answered: 0, correct: 0, almost: 0, total: test.total };
     test.sections.forEach(function (sec) {
       var s = stats(sec, st);
       t.answered += s.answered;
       t.correct += s.correct;
+      t.almost += s.almost;
     });
     return t;
   }
@@ -824,7 +914,9 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; color:
         } else {
           if (typeof v !== "string" || !v) return;
           v = v.slice(0, 120);
-          st[item.id] = { v: v, ok: checkTyped(item, v).ok };
+          var res = checkTyped(item, v);
+          st[item.id] = { v: v, ok: res.ok };
+          if (res.almost) st[item.id].almost = true;
         }
       });
     });
@@ -873,7 +965,8 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; color:
 
   function questionHTML(item) {
     var st = state[item.id];
-    var cls = "q" + (st ? (st.ok ? " ok" : " no") : "");
+    var mark = st ? (st.ok ? "ok" : st.almost ? "almost" : "no") : "";
+    var cls = "q" + (mark ? " " + mark : "");
     var h = '<li class="' + cls + '" id="' + item.id + '">' + headHTML(item);
 
     if (item.t === "c") {
@@ -892,7 +985,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; color:
       });
       h += "</div>";
     } else {
-      var inputCls = (item.t === "g" ? "inline" : "full") + (st ? (st.ok ? " ok" : " no") : "");
+      var inputCls = (item.t === "g" ? "inline" : "full") + (mark ? " " + mark : "");
       var input = '<input type="text" id="in-' + item.id + '" class="' + inputCls + '" data-q="' + item.id + '"' +
                   ' autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done"' +
                   ' aria-label="Your answer"' +
@@ -910,16 +1003,24 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; color:
     }
 
     if (st) {
-      h += '<div class="fb ' + (st.ok ? "ok" : "no") + '" role="status">';
+      h += '<div class="fb ' + mark + '" role="status">';
       if (st.ok) {
         h += '<strong class="mark">✓ Correct.</strong>';
         if (st.apos) h += " Remember the apostrophe: <strong>" + esc(item.a[0]) + "</strong>.";
+      } else if (st.almost) {
+        h += '<strong class="mark">\u2248 Almost.</strong> The form is right, but check the spelling: <strong>' + esc(rightAnswer(item)) + "</strong>";
       } else {
         h += '<strong class="mark">✗ Not quite.</strong> Correct answer: <strong>' + esc(rightAnswer(item)) + "</strong>";
       }
       if (item.e) h += '<span class="why"><b>' + esc(item.topic || item.sec.name) + ".</b> " + esc(item.e) + "</span>";
       if (!st.ok && item.u) {
+        /* the same two lines as in English: the verdict with the right answer, then the rule */
+        var rightUk = item.t === "c" ? esc(item.a) : item.a.slice(0, 2).map(esc).join("  або  ");
+        var firstUk = st.almost
+          ? '<strong class="mark">\u2248 Майже.</strong> Форма правильна, але перевір написання: <strong>' + rightUk + "</strong>"
+          : '<strong class="mark">\u2717 Не зовсім.</strong> Правильна відповідь: <strong>' + rightUk + "</strong>";
         h += '<details class="uk"><summary>Пояснення українською</summary>' +
+             '<span lang="uk" class="uk-first">' + firstUk + "</span>" +
              '<span lang="uk"><b>' + esc(item.topicUk || item.topic || item.sec.nameUk || item.sec.name) + ".</b> " + esc(item.u) + "</span></details>";
       }
       h += "</div>";
@@ -933,6 +1034,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; color:
     var wrong = s.answered - s.correct;
     var h = '<div class="score-top"><span class="score-num">' + s.correct + " / " + s.total + " correct</span>" +
             '<span class="note">' + s.answered + " of " + s.total + " answered</span></div>";
+    if (s.almost) h += '<p class="almost-note">\u2248 ' + s.almost + " almost correct: right form, small spelling mistake.</p>";
     h += '<div class="bar" aria-hidden="true"><i style="width:' + (s.answered / s.total * 100) + '%"></i></div>';
     if (sec.forms.length) {
       h += '<div class="chips">';
@@ -1060,6 +1162,8 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; color:
       });
       h += "</tbody></table>";
     }
+    var al = totalOf(test, st).almost;
+    if (al) h += '<p class="almost-note">\u2248 Almost correct (spelling only): ' + al + "</p>";
     return h;
   }
 
@@ -1109,7 +1213,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; color:
 
   function reviewItemHTML(item, st) {
     var a = st[item.id];
-    var cls = a ? (a.ok ? "ok" : "no") : "none";
+    var cls = a ? (a.ok ? "ok" : a.almost ? "almost" : "no") : "none";
     var h = '<li class="q ' + cls + '">' + headHTML(item, true);
     if (item.t === "b") {
       h += '<p class="task">' + esc(item.w) + "</p>";
@@ -1119,6 +1223,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; color:
       if (a && item.s.indexOf("___") === -1) h += '<p class="sentence"><span class="ans ' + cls + '">' + esc(a.v) + "</span></p>";
     }
     if (a && a.ok) h += '<p class="verd ok">✓ Correct</p>';
+    else if (a && a.almost) h += '<p class="verd almost"><b>\u2248 Almost: spelling.</b> Correct answer: <b>' + esc(rightAnswer(item)) + "</b></p>";
     else if (a) h += '<p class="verd no"><b>✗ Wrong.</b> Correct answer: <b>' + esc(rightAnswer(item)) + "</b></p>";
     else h += '<p class="verd none"><b>No answer.</b> Correct answer: <b>' + esc(rightAnswer(item)) + "</b></p>";
     return h + "</li>";
@@ -1128,7 +1233,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; color:
     var t = totalOf(r.test, r.st);
     var h = '<div class="card" id="friend-card"><h3>Result of ' + esc(r.n) + "</h3>" +
             '<p class="note">' + esc(r.test.title) + ". " + (r.d ? "Sent " + esc(dateText(r.d)) + ". " : "") +
-            t.correct + " of " + t.total + " correct, " + t.answered + " answered.</p>" + summaryHTML(r.test, r.st) +
+            t.correct + " of " + t.total + " correct, " + (t.almost ? t.almost + " almost, " : "") + t.answered + " answered.</p>" + summaryHTML(r.test, r.st) +
             '<div class="actions"><button type="button" class="btn" data-only-wrong="1" aria-pressed="false">Show only mistakes</button>' +
             '<button type="button" class="btn" data-close-friend="1">Close</button></div></div>';
     r.test.sections.forEach(function (sec) {
@@ -1226,6 +1331,12 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; color:
     cur = test;
     state = load(progressKey(test.id), {});
     if (!state || typeof state !== "object" || Array.isArray(state)) state = {};
+    /* typed answers saved by an older version of the page: check them again, so near misses turn yellow */
+    Object.keys(state).forEach(function (id) {
+      var item = test.byId[id], s = state[id];
+      if (!item || !s || item.t === "c" || s.ok || typeof s.v !== "string") return;
+      if (checkTyped(item, s.v).almost) s.almost = true; else delete s.almost;
+    });
     openFriend = null;
     store(LAST_KEY, test.id);
     notice("");
@@ -1289,6 +1400,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; color:
     if (!raw) { input.focus(); return; }
     var res = checkTyped(item, raw);
     state[qid] = { v: raw, ok: res.ok };
+    if (res.almost) state[qid].almost = true;
     if (res.apos) state[qid].apos = true;
     save();
     afterAnswer(item);
@@ -1305,7 +1417,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; color:
       var s = stats(sec, state);
       return sec.name + " " + s.correct + "/" + s.total;
     });
-    return cur.title + ", result of " + name + ": " + t.correct + "/" + t.total +
+    return cur.title + ", result of " + name + ": " + t.correct + "/" + t.total + (t.almost ? ", " + t.almost + " almost" : "") +
            " (" + parts.join(", ") + ").\n" + makeCode(name);
   }
   function hideSendBox() {
