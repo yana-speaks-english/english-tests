@@ -1,0 +1,501 @@
+{
+ "title": "Zero and First Conditional Test",
+ "description": "Zero Conditional and First Conditional. 36 questions.",
+ "intro": "Two types of if-sentences, 18 questions each: 6 positive, 6 negative, 6 questions. When you finish, open Results to send your result.",
+ "cheer": "Well done, Yana!",
+ "sections": [
+  {
+   "name": "Zero Conditional",
+   "nameUk": "Zero Conditional (умовні речення нульового типу)",
+   "use": "Things that are always true: facts, rules and habits. If + present simple, present simple.",
+   "rule": [
+    {
+     "form": "pos",
+     "text": "If + present simple, present simple.",
+     "example": "If you heat ice, it melts."
+    },
+    {
+     "form": "neg",
+     "text": "don't / doesn't + verb, in either part.",
+     "example": "If it doesn't rain, plants don't grow."
+    },
+    {
+     "form": "q",
+     "text": "Do / Does + subject + verb ... if ...? What happens if ...?",
+     "example": "What happens if you heat ice?"
+    }
+   ],
+   "questions": [
+    {
+     "type": "choice",
+     "form": "pos",
+     "text": "If you heat ice, it ___.",
+     "options": [
+      "melts",
+      "melt",
+      "melting",
+      "is melt"
+     ],
+     "answer": "melts",
+     "explain": "A fact that is always true. If + present simple, present simple. It: verb + -s.",
+     "explainUk": "Це факт, який завжди правдивий. If + Present Simple, Present Simple. It: дієслово + -s."
+    },
+    {
+     "type": "choice",
+     "form": "neg",
+     "text": "If you ___ plants, they die.",
+     "options": [
+      "doesn't water",
+      "don't water",
+      "won't water",
+      "not water"
+     ],
+     "answer": "don't water",
+     "explain": "After if: present simple, not will. You: don't + verb.",
+     "explainUk": "Після if: Present Simple, а не will. You (ти / ви): don't + дієслово."
+    },
+    {
+     "type": "choice",
+     "form": "q",
+     "text": "What ___ if you heat ice?",
+     "options": [
+      "happen",
+      "is happen",
+      "do happen",
+      "happens"
+     ],
+     "answer": "happens",
+     "explain": "A question about a fact. What is the subject, so we do not use do / does: What happens ...?",
+     "explainUk": "Питання про факт. What тут є підметом, тому do / does не потрібні: What happens ...?"
+    },
+    {
+     "type": "gap",
+     "form": "pos",
+     "text": "If you mix blue and yellow, you ___ (get) green.",
+     "answers": [
+      "get"
+     ],
+     "explain": "A fact. Present simple in both parts. You: the verb has no -s.",
+     "explainUk": "Це факт. Present Simple в обох частинах. You (ти / ви): дієслово без -s."
+    },
+    {
+     "type": "gap",
+     "form": "neg",
+     "text": "I ___ (not / sleep) well if I drink coffee at night.",
+     "answers": [
+      "don't sleep",
+      "do not sleep"
+     ],
+     "explain": "A habit: present simple in both parts. I: don't + verb.",
+     "explainUk": "Це звичка: Present Simple в обох частинах. I (я): don't + дієслово."
+    },
+    {
+     "type": "build",
+     "form": "q",
+     "words": "what / you / do / if / you / feel / tired",
+     "answers": [
+      "What do you do if you feel tired?",
+      "If you feel tired, what do you do?"
+     ],
+     "explain": "A question about a habit: question word + do + you + verb, if + present simple.",
+     "explainUk": "Питання про звичку: питальне слово + do + you + дієслово, if + Present Simple."
+    },
+    {
+     "type": "choice",
+     "form": "pos",
+     "text": "If babies ___ hungry, they cry.",
+     "options": [
+      "is",
+      "be",
+      "are",
+      "will be"
+     ],
+     "answer": "are",
+     "explain": "After if: present simple, not will. Babies = they: are.",
+     "explainUk": "Після if: Present Simple, а не will. Babies = they (вони): are."
+    },
+    {
+     "type": "choice",
+     "form": "neg",
+     "text": "If he ___ breakfast, he feels tired all morning.",
+     "options": [
+      "don't eat",
+      "doesn't eats",
+      "doesn't eat",
+      "isn't eat"
+     ],
+     "answer": "doesn't eat",
+     "explain": "After if: present simple. He: doesn't + verb without -s.",
+     "explainUk": "Після if: Present Simple. He (він): doesn't + дієслово без -s."
+    },
+    {
+     "type": "choice",
+     "form": "q",
+     "text": "___ water boil if you heat it to 100 degrees?",
+     "options": [
+      "Do",
+      "Does",
+      "Is",
+      "Are"
+     ],
+     "answer": "Does",
+     "explain": "A question about a fact. Water = it: Does + subject + verb?",
+     "explainUk": "Питання про факт. Water = it: Does + підмет + дієслово?"
+    },
+    {
+     "type": "gap",
+     "form": "pos",
+     "text": "When the sun goes down, it ___ (get) dark.",
+     "answers": [
+      "gets"
+     ],
+     "explain": "Always true. When works like if here: present simple in both parts. It: verb + -s.",
+     "explainUk": "Це завжди правда. When тут працює як if: Present Simple в обох частинах. It: дієслово + -s."
+    },
+    {
+     "type": "gap",
+     "form": "neg",
+     "text": "Snow ___ (not / melt) if the temperature is below zero.",
+     "answers": [
+      "doesn't melt",
+      "does not melt"
+     ],
+     "explain": "A fact that is always true: present simple. Snow = it: doesn't + verb without -s.",
+     "explainUk": "Це факт, який завжди правдивий: Present Simple. Snow = it: doesn't + дієслово без -s."
+    },
+    {
+     "type": "build",
+     "form": "q",
+     "words": "your dog / bark / if / it / see / a cat",
+     "answers": [
+      "Does your dog bark if it sees a cat?"
+     ],
+     "explain": "Your dog = it: Does + subject + verb. After if: present simple with -s (it sees).",
+     "explainUk": "Your dog = it: Does + підмет + дієслово. Після if: Present Simple з -s (it sees)."
+    },
+    {
+     "type": "choice",
+     "form": "pos",
+     "text": "If my sister ___ late, she takes a taxi.",
+     "options": [
+      "are",
+      "be",
+      "will be",
+      "is"
+     ],
+     "answer": "is",
+     "explain": "A habit. After if: present simple, not will. My sister = she: is.",
+     "explainUk": "Це звичка. Після if: Present Simple, а не will. My sister = she (вона): is."
+    },
+    {
+     "type": "choice",
+     "form": "neg",
+     "text": "My phone ___ if the battery is empty.",
+     "options": [
+      "doesn't work",
+      "don't work",
+      "not works",
+      "isn't work"
+     ],
+     "answer": "doesn't work",
+     "explain": "Always true: present simple. My phone = it: doesn't + verb without -s.",
+     "explainUk": "Це завжди правда: Present Simple. My phone = it: doesn't + дієслово без -s."
+    },
+    {
+     "type": "choice",
+     "form": "q",
+     "text": "Where ___ you go if you want to be alone?",
+     "options": [
+      "does",
+      "are",
+      "do",
+      "is"
+     ],
+     "answer": "do",
+     "explain": "A question about a habit: question word + do + you + verb.",
+     "explainUk": "Питання про звичку: питальне слово + do + you + дієслово."
+    },
+    {
+     "type": "gap",
+     "form": "pos",
+     "text": "If I drink coffee in the evening, I ___ (stay) awake all night.",
+     "answers": [
+      "stay"
+     ],
+     "explain": "A habit that is always true for me: present simple in both parts. I: the verb has no -s.",
+     "explainUk": "Це звичка, яка завжди правдива для мене: Present Simple в обох частинах. I (я): дієслово без -s."
+    },
+    {
+     "type": "gap",
+     "form": "neg",
+     "text": "If children ___ (not / sleep) enough, they feel tired at school.",
+     "answers": [
+      "don't sleep",
+      "do not sleep"
+     ],
+     "explain": "After if: present simple. Children = they: don't + verb.",
+     "explainUk": "Після if: Present Simple. Children = they (вони): don't + дієслово."
+    },
+    {
+     "type": "build",
+     "form": "q",
+     "words": "what / happen / if / you / not / water / plants",
+     "answers": [
+      "What happens if you don't water plants?",
+      "What happens if you do not water plants?"
+     ],
+     "explain": "What is the subject: What happens. After if: don't + verb.",
+     "explainUk": "What тут є підметом: What happens. Після if: don't + дієслово."
+    }
+   ]
+  },
+  {
+   "name": "First Conditional",
+   "nameUk": "First Conditional (умовні речення першого типу)",
+   "use": "A real possibility in the future. If + present simple, will + verb. No will after if. Signal words: tomorrow, tonight, next week.",
+   "rule": [
+    {
+     "form": "pos",
+     "text": "If + present simple, will + verb.",
+     "example": "If it rains, we will stay at home."
+    },
+    {
+     "form": "neg",
+     "text": "won't + verb. After if: don't / doesn't + verb.",
+     "example": "If you don't hurry, you won't catch the bus."
+    },
+    {
+     "form": "q",
+     "text": "Will + subject + verb ... if ...? What will you do if ...?",
+     "example": "Will you come if I invite you?"
+    }
+   ],
+   "questions": [
+    {
+     "type": "choice",
+     "form": "pos",
+     "text": "If it rains tomorrow, we ___ at home.",
+     "options": [
+      "will stay",
+      "stayed",
+      "stays",
+      "staying"
+     ],
+     "answer": "will stay",
+     "explain": "A possibility in the future. Main part: will + verb.",
+     "explainUk": "Можлива подія в майбутньому. Головна частина: will + дієслово."
+    },
+    {
+     "type": "choice",
+     "form": "neg",
+     "text": "If you don't hurry, you ___ the 8 o'clock train.",
+     "options": [
+      "didn't catch",
+      "won't catch",
+      "doesn't catch",
+      "not catch"
+     ],
+     "answer": "won't catch",
+     "explain": "A negative result in the future: won't + verb.",
+     "explainUk": "Заперечний результат у майбутньому: won't + дієслово."
+    },
+    {
+     "type": "choice",
+     "form": "q",
+     "text": "What ___ you do if it rains tomorrow?",
+     "options": [
+      "did",
+      "are",
+      "will",
+      "does"
+     ],
+     "answer": "will",
+     "explain": "A question about the future: question word + will + subject + verb.",
+     "explainUk": "Питання про майбутнє: питальне слово + will + підмет + дієслово."
+    },
+    {
+     "type": "gap",
+     "form": "pos",
+     "text": "If you study hard, you ___ (pass) the exam next week.",
+     "answers": [
+      "will pass",
+      "'ll pass"
+     ],
+     "explain": "The result in the future: will + verb.",
+     "explainUk": "Результат у майбутньому: will + дієслово."
+    },
+    {
+     "type": "gap",
+     "form": "neg",
+     "text": "If it rains tomorrow, we ___ (not / go) to the park.",
+     "answers": [
+      "won't go",
+      "will not go"
+     ],
+     "explain": "A negative result in the future: won't + verb.",
+     "explainUk": "Заперечний результат у майбутньому: won't + дієслово."
+    },
+    {
+     "type": "build",
+     "form": "q",
+     "words": "you / come / if / I / invite / you",
+     "answers": [
+      "Will you come if I invite you?",
+      "If I invite you, will you come?"
+     ],
+     "explain": "Will + subject + verb. After if: present simple (I invite).",
+     "explainUk": "Will + підмет + дієслово. Після if: Present Simple (I invite)."
+    },
+    {
+     "type": "choice",
+     "form": "pos",
+     "text": "If she ___ the bus, she will be late.",
+     "options": [
+      "will miss",
+      "miss",
+      "misses",
+      "missed"
+     ],
+     "answer": "misses",
+     "explain": "No will after if: use the present simple. She: verb + -es (miss → misses).",
+     "explainUk": "Після if не вживаємо will, а Present Simple. She (вона): дієслово + -es (miss → misses)."
+    },
+    {
+     "type": "choice",
+     "form": "neg",
+     "text": "If he ___ tonight, he will fail the test tomorrow.",
+     "options": [
+      "doesn't study",
+      "won't study",
+      "don't study",
+      "not study"
+     ],
+     "answer": "doesn't study",
+     "explain": "No will or won't after if: use the present simple. He: doesn't + verb.",
+     "explainUk": "Після if не вживаємо will чи won't, а Present Simple. He (він): doesn't + дієслово."
+    },
+    {
+     "type": "choice",
+     "form": "q",
+     "text": "Will she be happy if we ___ her a present?",
+     "options": [
+      "will give",
+      "give",
+      "gives",
+      "gave"
+     ],
+     "answer": "give",
+     "explain": "No will after if: use the present simple. We: the verb has no -s.",
+     "explainUk": "Після if не вживаємо will, а Present Simple. We (ми): дієслово без -s."
+    },
+    {
+     "type": "gap",
+     "form": "pos",
+     "text": "If I ___ (see) Anna tonight, I will tell her.",
+     "answers": [
+      "see"
+     ],
+     "explain": "No will after if: use the present simple. I: the verb has no -s.",
+     "explainUk": "Після if не вживаємо will, а Present Simple. I (я): дієслово без -s."
+    },
+    {
+     "type": "gap",
+     "form": "neg",
+     "text": "If you ___ (not / take) an umbrella, you will get wet.",
+     "answers": [
+      "don't take",
+      "do not take"
+     ],
+     "explain": "No won't after if: use the present simple. You: don't + verb.",
+     "explainUk": "Після if не вживаємо won't, а Present Simple. You (ти / ви): don't + дієслово."
+    },
+    {
+     "type": "build",
+     "form": "q",
+     "words": "what / she / say / if / we / be / late",
+     "answers": [
+      "What will she say if we are late?",
+      "If we are late, what will she say?"
+     ],
+     "explain": "Question word + will + subject + verb. After if: present simple (we are).",
+     "explainUk": "Питальне слово + will + підмет + дієслово. Після if: Present Simple (we are)."
+    },
+    {
+     "type": "choice",
+     "form": "pos",
+     "text": "I will call you if I ___ time tomorrow.",
+     "options": [
+      "will have",
+      "has",
+      "having",
+      "have"
+     ],
+     "answer": "have",
+     "explain": "No will after if, even when it is about tomorrow. I: have.",
+     "explainUk": "Після if не вживаємо will, навіть коли йдеться про завтра. I (я): have."
+    },
+    {
+     "type": "choice",
+     "form": "neg",
+     "text": "She ___ angry if you tell her the truth tomorrow.",
+     "options": [
+      "isn't",
+      "doesn't be",
+      "not be",
+      "won't be"
+     ],
+     "answer": "won't be",
+     "explain": "A negative result in the future: won't + be.",
+     "explainUk": "Заперечний результат у майбутньому: won't + be."
+    },
+    {
+     "type": "choice",
+     "form": "q",
+     "text": "Where ___ they stay tonight if they miss the last train?",
+     "options": [
+      "will",
+      "does",
+      "are",
+      "did"
+     ],
+     "answer": "will",
+     "explain": "A question about the future: question word + will + subject + verb.",
+     "explainUk": "Питання про майбутнє: питальне слово + will + підмет + дієслово."
+    },
+    {
+     "type": "gap",
+     "form": "pos",
+     "text": "If the weather is good on Saturday, they ___ (go) to the beach.",
+     "answers": [
+      "will go",
+      "'ll go"
+     ],
+     "explain": "The result in the future: will + verb.",
+     "explainUk": "Результат у майбутньому: will + дієслово."
+    },
+    {
+     "type": "gap",
+     "form": "neg",
+     "text": "I ___ (not / come) to the party tomorrow if I feel ill.",
+     "answers": [
+      "won't come",
+      "will not come"
+     ],
+     "explain": "A negative result in the future: won't + verb.",
+     "explainUk": "Заперечний результат у майбутньому: won't + дієслово."
+    },
+    {
+     "type": "build",
+     "form": "q",
+     "words": "he / help / us / if / we / ask / him",
+     "answers": [
+      "Will he help us if we ask him?",
+      "If we ask him, will he help us?"
+     ],
+     "explain": "Will + subject + verb. After if: present simple (we ask).",
+     "explainUk": "Will + підмет + дієслово. Після if: Present Simple (we ask)."
+    }
+   ]
+  }
+ ]
+}

@@ -1,4 +1,6 @@
 [
 {"id": "english-tenses-2", "title": "English Tenses Test 2", "description": "The same three tenses with new sentences. 54 questions."},
-{"id": "mixed-tenses-1", "title": "Mixed Tenses Test", "description": "Three tenses mixed. You choose the tense yourself. 54 questions."}
+{"id": "mixed-tenses-1", "title": "Mixed Tenses Test", "description": "Three tenses mixed. You choose the tense yourself. 54 questions."},
+{"id": "conditionals-1", "title": "Zero and First Conditional Test", "description": "Zero Conditional and First Conditional. 36 questions."},
+{"id": "mixed-conditionals-1", "title": "Mixed Conditionals Test", "description": "Zero and first conditional mixed. You choose the type yourself. 36 questions."}
 ]

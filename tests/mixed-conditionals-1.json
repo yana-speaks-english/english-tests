@@ -1,0 +1,505 @@
+{
+ "title": "Mixed Conditionals Test",
+ "description": "Zero and first conditional mixed. You choose the type yourself. 36 questions.",
+ "intro": "Zero and first conditional are mixed. Decide yourself: is it always true, or is it about the future? 36 questions in 2 parts.",
+ "cheer": "Well done, Yana!",
+ "topicLabel": "Conditional",
+ "topics": [
+  "Zero Conditional",
+  "First Conditional"
+ ],
+ "sections": [
+  {
+   "name": "Part 1",
+   "questions": [
+    {
+     "type": "choice",
+     "topic": "Zero Conditional",
+     "topicUk": "Zero Conditional (умовні речення нульового типу)",
+     "text": "If I am late for work, my boss always ___ angry.",
+     "options": [
+      "gets",
+      "will get",
+      "get",
+      "getting"
+     ],
+     "answer": "gets",
+     "explain": "Always = a habit, so both parts are in the present simple. My boss = he / she: verb + -s.",
+     "explainUk": "Always (завжди) = звичка, тому в обох частинах Present Simple. My boss = he / she: дієслово + -s."
+    },
+    {
+     "type": "gap",
+     "topic": "First Conditional",
+     "topicUk": "First Conditional (умовні речення першого типу)",
+     "text": "If it rains tomorrow, we ___ (not / play) football.",
+     "answers": [
+      "won't play",
+      "will not play"
+     ],
+     "explain": "Tomorrow = a possibility in the future: won't + verb in the main part.",
+     "explainUk": "Tomorrow (завтра) = можлива подія в майбутньому: won't + дієслово в головній частині."
+    },
+    {
+     "type": "build",
+     "topic": "Zero Conditional",
+     "topicUk": "Zero Conditional (умовні речення нульового типу)",
+     "words": "what / you / usually / do / if / you / miss / the bus",
+     "answers": [
+      "What do you usually do if you miss the bus?",
+      "If you miss the bus, what do you usually do?"
+     ],
+     "explain": "Usually = a habit: question word + do + you + verb, if + present simple.",
+     "explainUk": "Usually (зазвичай) = звичка: питальне слово + do + you + дієслово, if + Present Simple."
+    },
+    {
+     "type": "choice",
+     "topic": "First Conditional",
+     "topicUk": "First Conditional (умовні речення першого типу)",
+     "text": "If you come to my party on Saturday, you ___ my brother.",
+     "options": [
+      "meet",
+      "meets",
+      "will meet",
+      "met"
+     ],
+     "answer": "will meet",
+     "explain": "On Saturday = the future: will + verb in the main part.",
+     "explainUk": "On Saturday (у суботу) = майбутнє: will + дієслово в головній частині."
+    },
+    {
+     "type": "gap",
+     "topic": "Zero Conditional",
+     "topicUk": "Zero Conditional (умовні речення нульового типу)",
+     "text": "If I drink coffee at night, I usually ___ (not / sleep) well.",
+     "answers": [
+      "don't sleep",
+      "do not sleep"
+     ],
+     "explain": "Usually = a habit: present simple in both parts. I: don't + verb.",
+     "explainUk": "Usually (зазвичай) = звичка: Present Simple в обох частинах. I (я): don't + дієслово."
+    },
+    {
+     "type": "choice",
+     "topic": "First Conditional",
+     "topicUk": "First Conditional (умовні речення першого типу)",
+     "text": "What ___ you do if you miss the train tonight?",
+     "options": [
+      "do",
+      "did",
+      "are",
+      "will"
+     ],
+     "answer": "will",
+     "explain": "Tonight = the future: question word + will + subject + verb.",
+     "explainUk": "Tonight (сьогодні ввечері) = майбутнє: питальне слово + will + підмет + дієслово."
+    },
+    {
+     "type": "gap",
+     "topic": "Zero Conditional",
+     "topicUk": "Zero Conditional (умовні речення нульового типу)",
+     "text": "If you press this button, the door always ___ (open).",
+     "answers": [
+      "opens"
+     ],
+     "explain": "Always = it is true every time: present simple. The door = it: verb + -s.",
+     "explainUk": "Always (завжди) = це правда щоразу: Present Simple. The door = it: дієслово + -s."
+    },
+    {
+     "type": "choice",
+     "topic": "First Conditional",
+     "topicUk": "First Conditional (умовні речення першого типу)",
+     "text": "If she doesn't leave now, she ___ the film tonight.",
+     "options": [
+      "doesn't see",
+      "didn't see",
+      "won't see",
+      "not see"
+     ],
+     "answer": "won't see",
+     "explain": "Tonight = the future: won't + verb in the main part.",
+     "explainUk": "Tonight (сьогодні ввечері) = майбутнє: won't + дієслово в головній частині."
+    },
+    {
+     "type": "choice",
+     "topic": "Zero Conditional",
+     "topicUk": "Zero Conditional (умовні речення нульового типу)",
+     "text": "My dog is very calm. He ___ if he sees a cat.",
+     "options": [
+      "didn't bark",
+      "doesn't bark",
+      "don't bark",
+      "isn't bark"
+     ],
+     "answer": "doesn't bark",
+     "explain": "A fact about my dog, always true: present simple. He: doesn't + verb.",
+     "explainUk": "Це факт про мого собаку, який завжди правдивий: Present Simple. He (він): doesn't + дієслово."
+    },
+    {
+     "type": "gap",
+     "topic": "First Conditional",
+     "topicUk": "First Conditional (умовні речення першого типу)",
+     "text": "I ___ (help) you with your homework tonight if I have time.",
+     "answers": [
+      "will help",
+      "'ll help"
+     ],
+     "explain": "Tonight = the future: will + verb in the main part.",
+     "explainUk": "Tonight (сьогодні ввечері) = майбутнє: will + дієслово в головній частині."
+    },
+    {
+     "type": "choice",
+     "topic": "Zero Conditional",
+     "topicUk": "Zero Conditional (умовні речення нульового типу)",
+     "text": "What ___ if you put oil in water?",
+     "options": [
+      "happen",
+      "will happens",
+      "is happen",
+      "happens"
+     ],
+     "answer": "happens",
+     "explain": "A fact that is always true: present simple. What is the subject: What happens ...?",
+     "explainUk": "Це факт, який завжди правдивий: Present Simple. What тут є підметом: What happens ...?"
+    },
+    {
+     "type": "build",
+     "topic": "First Conditional",
+     "topicUk": "First Conditional (умовні речення першого типу)",
+     "words": "you / call / me / if / you / arrive / late / tonight",
+     "answers": [
+      "Will you call me if you arrive late tonight?",
+      "If you arrive late tonight, will you call me?"
+     ],
+     "explain": "Tonight = the future: Will + subject + verb. After if: present simple (you arrive).",
+     "explainUk": "Tonight (сьогодні ввечері) = майбутнє: Will + підмет + дієслово. Після if: Present Simple (you arrive)."
+    },
+    {
+     "type": "choice",
+     "topic": "Zero Conditional",
+     "topicUk": "Zero Conditional (умовні речення нульового типу)",
+     "text": "Every winter it is the same: if it ___, the roads are dangerous.",
+     "options": [
+      "snows",
+      "will snow",
+      "snow",
+      "is snow"
+     ],
+     "answer": "snows",
+     "explain": "Every winter = always true. After if: present simple. It: verb + -s.",
+     "explainUk": "Every winter (щозими) = це завжди правда. Після if: Present Simple. It: дієслово + -s."
+    },
+    {
+     "type": "gap",
+     "topic": "First Conditional",
+     "topicUk": "First Conditional (умовні речення першого типу)",
+     "text": "If you ___ (not / hurry), we will miss the plane this evening.",
+     "answers": [
+      "don't hurry",
+      "do not hurry"
+     ],
+     "explain": "This evening = the future, but after if we use the present simple, not will. You: don't + verb.",
+     "explainUk": "This evening (сьогодні ввечері) = майбутнє, але після if вживаємо Present Simple, а не will. You (ти / ви): don't + дієслово."
+    },
+    {
+     "type": "gap",
+     "topic": "Zero Conditional",
+     "topicUk": "Zero Conditional (умовні речення нульового типу)",
+     "text": "Plants die if they ___ (not / get) water.",
+     "answers": [
+      "don't get",
+      "do not get"
+     ],
+     "explain": "A fact that is always true. After if: present simple. They: don't + verb.",
+     "explainUk": "Це факт, який завжди правдивий. Після if: Present Simple. They (вони): don't + дієслово."
+    },
+    {
+     "type": "choice",
+     "topic": "First Conditional",
+     "topicUk": "First Conditional (умовні речення першого типу)",
+     "text": "If we ___ the tickets today, we will get a good price.",
+     "options": [
+      "will buy",
+      "buy",
+      "buys",
+      "bought"
+     ],
+     "answer": "buy",
+     "explain": "A possibility in the future, but after if we use the present simple, not will. We: the verb has no -s.",
+     "explainUk": "Можлива подія в майбутньому, але після if вживаємо Present Simple, а не will. We (ми): дієслово без -s."
+    },
+    {
+     "type": "build",
+     "topic": "Zero Conditional",
+     "topicUk": "Zero Conditional (умовні речення нульового типу)",
+     "words": "your teacher / usually / get / angry / if / you / be / late",
+     "answers": [
+      "Does your teacher usually get angry if you are late?",
+      "If you are late, does your teacher usually get angry?"
+     ],
+     "explain": "Usually = a habit. Your teacher = he / she: Does + subject + verb, if + present simple (you are).",
+     "explainUk": "Usually (зазвичай) = звичка. Your teacher = he / she: Does + підмет + дієслово, if + Present Simple (you are)."
+    },
+    {
+     "type": "choice",
+     "topic": "First Conditional",
+     "topicUk": "First Conditional (умовні речення першого типу)",
+     "text": "Will you be angry if I ___ your car tomorrow?",
+     "options": [
+      "will take",
+      "takes",
+      "took",
+      "take"
+     ],
+     "answer": "take",
+     "explain": "Tomorrow = the future, but after if we use the present simple, not will. I: the verb has no -s.",
+     "explainUk": "Tomorrow (завтра) = майбутнє, але після if вживаємо Present Simple, а не will. I (я): дієслово без -s."
+    }
+   ]
+  },
+  {
+   "name": "Part 2",
+   "questions": [
+    {
+     "type": "gap",
+     "topic": "First Conditional",
+     "topicUk": "First Conditional (умовні речення першого типу)",
+     "text": "If I find your keys, I ___ (call) you this evening.",
+     "answers": [
+      "will call",
+      "'ll call"
+     ],
+     "explain": "This evening = the future: will + verb in the main part.",
+     "explainUk": "This evening (сьогодні ввечері) = майбутнє: will + дієслово в головній частині."
+    },
+    {
+     "type": "choice",
+     "topic": "Zero Conditional",
+     "topicUk": "Zero Conditional (умовні речення нульового типу)",
+     "text": "If you ___ ice cream in the freezer, it always melts.",
+     "options": [
+      "don't keep",
+      "won't keep",
+      "doesn't keep",
+      "not keep"
+     ],
+     "answer": "don't keep",
+     "explain": "Always = it is true every time. After if: present simple, not will. You: don't + verb.",
+     "explainUk": "Always (завжди) = це правда щоразу. Після if: Present Simple, а не will. You (ти / ви): don't + дієслово."
+    },
+    {
+     "type": "choice",
+     "topic": "First Conditional",
+     "topicUk": "First Conditional (умовні речення першого типу)",
+     "text": "___ you help me tomorrow if I need you?",
+     "options": [
+      "Do",
+      "Are",
+      "Will",
+      "Did"
+     ],
+     "answer": "Will",
+     "explain": "Tomorrow = the future: Will + subject + verb?",
+     "explainUk": "Tomorrow (завтра) = майбутнє: Will + підмет + дієслово?"
+    },
+    {
+     "type": "gap",
+     "topic": "Zero Conditional",
+     "topicUk": "Zero Conditional (умовні речення нульового типу)",
+     "text": "My grandmother is always the same: if she ___ (feel) cold, she makes hot tea.",
+     "answers": [
+      "feels"
+     ],
+     "explain": "Always the same = a habit. After if: present simple. She: verb + -s.",
+     "explainUk": "Always the same (завжди однаково) = звичка. Після if: Present Simple. She (вона): дієслово + -s."
+    },
+    {
+     "type": "choice",
+     "topic": "First Conditional",
+     "topicUk": "First Conditional (умовні речення першого типу)",
+     "text": "If he ___ the bus tomorrow morning, he will be late for the exam.",
+     "options": [
+      "won't catch",
+      "doesn't catch",
+      "don't catch",
+      "isn't catch"
+     ],
+     "answer": "doesn't catch",
+     "explain": "Tomorrow morning = the future, but after if we use the present simple, not won't. He: doesn't + verb.",
+     "explainUk": "Tomorrow morning (завтра вранці) = майбутнє, але після if вживаємо Present Simple, а не won't. He (він): doesn't + дієслово."
+    },
+    {
+     "type": "choice",
+     "topic": "Zero Conditional",
+     "topicUk": "Zero Conditional (умовні речення нульового типу)",
+     "text": "What ___ you usually do if you can't sleep?",
+     "options": [
+      "will",
+      "does",
+      "are",
+      "do"
+     ],
+     "answer": "do",
+     "explain": "Usually = a habit: question word + do + you + verb.",
+     "explainUk": "Usually (зазвичай) = звичка: питальне слово + do + you + дієслово."
+    },
+    {
+     "type": "gap",
+     "topic": "First Conditional",
+     "topicUk": "First Conditional (умовні речення першого типу)",
+     "text": "Take a coat. If you go out without it tonight, you ___ (be) cold.",
+     "answers": [
+      "will be",
+      "'ll be"
+     ],
+     "explain": "Tonight = the future: will + be in the main part.",
+     "explainUk": "Tonight (сьогодні ввечері) = майбутнє: will + be в головній частині."
+    },
+    {
+     "type": "gap",
+     "topic": "Zero Conditional",
+     "topicUk": "Zero Conditional (умовні речення нульового типу)",
+     "text": "If my brother gets up late, he usually ___ (not / eat) breakfast.",
+     "answers": [
+      "doesn't eat",
+      "does not eat"
+     ],
+     "explain": "Usually = a habit: present simple in both parts. He: doesn't + verb.",
+     "explainUk": "Usually (зазвичай) = звичка: Present Simple в обох частинах. He (він): doesn't + дієслово."
+    },
+    {
+     "type": "build",
+     "topic": "First Conditional",
+     "topicUk": "First Conditional (умовні речення першого типу)",
+     "words": "what / you / do / if / you / lose / your phone / tomorrow",
+     "answers": [
+      "What will you do if you lose your phone tomorrow?",
+      "If you lose your phone tomorrow, what will you do?"
+     ],
+     "explain": "Tomorrow = the future: question word + will + subject + verb. After if: present simple (you lose).",
+     "explainUk": "Tomorrow (завтра) = майбутнє: питальне слово + will + підмет + дієслово. Після if: Present Simple (you lose)."
+    },
+    {
+     "type": "choice",
+     "topic": "Zero Conditional",
+     "topicUk": "Zero Conditional (умовні речення нульового типу)",
+     "text": "Water ___ if the temperature is below zero. It is a fact.",
+     "options": [
+      "freeze",
+      "freezes",
+      "freezing",
+      "is freeze"
+     ],
+     "answer": "freezes",
+     "explain": "A fact that is always true: present simple. Water = it: verb + -s.",
+     "explainUk": "Це факт, який завжди правдивий: Present Simple. Water = it: дієслово + -s."
+    },
+    {
+     "type": "gap",
+     "topic": "First Conditional",
+     "topicUk": "First Conditional (умовні речення першого типу)",
+     "text": "We ___ (not / wait) for you tomorrow if you are late again.",
+     "answers": [
+      "won't wait",
+      "will not wait"
+     ],
+     "explain": "Tomorrow = the future: won't + verb in the main part.",
+     "explainUk": "Tomorrow (завтра) = майбутнє: won't + дієслово в головній частині."
+    },
+    {
+     "type": "build",
+     "topic": "Zero Conditional",
+     "topicUk": "Zero Conditional (умовні речення нульового типу)",
+     "words": "what / happen / if / you / mix / red / and / white",
+     "answers": [
+      "What happens if you mix red and white?",
+      "If you mix red and white, what happens?"
+     ],
+     "explain": "A fact that is always true. What is the subject: What happens. After if: present simple.",
+     "explainUk": "Це факт, який завжди правдивий. What тут є підметом: What happens. Після if: Present Simple."
+    },
+    {
+     "type": "gap",
+     "topic": "First Conditional",
+     "topicUk": "First Conditional (умовні речення першого типу)",
+     "text": "If she ___ (pass) her driving test next month, her parents will buy her a car.",
+     "answers": [
+      "passes"
+     ],
+     "explain": "Next month = the future, but after if we use the present simple, not will. She: verb + -es (pass → passes).",
+     "explainUk": "Next month (наступного місяця) = майбутнє, але після if вживаємо Present Simple, а не will. She (вона): дієслово + -es (pass → passes)."
+    },
+    {
+     "type": "choice",
+     "topic": "Zero Conditional",
+     "topicUk": "Zero Conditional (умовні речення нульового типу)",
+     "text": "Cats ___ happy if you pull their tails. Every cat is like this.",
+     "options": [
+      "weren't",
+      "isn't",
+      "aren't",
+      "don't be"
+     ],
+     "answer": "aren't",
+     "explain": "True for every cat, always: present simple. Cats = they: aren't.",
+     "explainUk": "Це правда для кожного кота, завжди: Present Simple. Cats = they (вони): aren't."
+    },
+    {
+     "type": "choice",
+     "topic": "First Conditional",
+     "topicUk": "First Conditional (умовні речення першого типу)",
+     "text": "Don't worry. If you make a mistake in the test tomorrow, the teacher ___ angry.",
+     "options": [
+      "isn't",
+      "doesn't be",
+      "wasn't",
+      "won't be"
+     ],
+     "answer": "won't be",
+     "explain": "Tomorrow = the future: won't + be in the main part.",
+     "explainUk": "Tomorrow (завтра) = майбутнє: won't + be в головній частині."
+    },
+    {
+     "type": "gap",
+     "topic": "Zero Conditional",
+     "topicUk": "Zero Conditional (умовні речення нульового типу)",
+     "text": "If people ___ (eat) too much sugar, they often get ill.",
+     "answers": [
+      "eat"
+     ],
+     "explain": "Often = generally true. After if: present simple. People = they: the verb has no -s.",
+     "explainUk": "Often (часто) = це загалом правда. Після if: Present Simple. People = they (вони): дієслово без -s."
+    },
+    {
+     "type": "choice",
+     "topic": "First Conditional",
+     "topicUk": "First Conditional (умовні речення першого типу)",
+     "text": "Where will you sleep tonight if the hotel ___ full?",
+     "options": [
+      "is",
+      "will be",
+      "are",
+      "was"
+     ],
+     "answer": "is",
+     "explain": "Tonight = the future, but after if we use the present simple, not will. The hotel = it: is.",
+     "explainUk": "Tonight (сьогодні ввечері) = майбутнє, але після if вживаємо Present Simple, а не will. The hotel = it: is."
+    },
+    {
+     "type": "choice",
+     "topic": "Zero Conditional",
+     "topicUk": "Zero Conditional (умовні речення нульового типу)",
+     "text": "___ your parents usually get angry if you come home late?",
+     "options": [
+      "Does",
+      "Do",
+      "Are",
+      "Did"
+     ],
+     "answer": "Do",
+     "explain": "Usually = a habit. Your parents = they: Do + subject + verb?",
+     "explainUk": "Usually (зазвичай) = звичка. Your parents = they (вони): Do + підмет + дієслово?"
+    }
+   ]
+  }
+ ]
+}
